@@ -1,0 +1,39 @@
+# RunCheck — Tracker
+
+Legend: ✅ done · 🟡 in progress · ⬜ not started · 👤 needs a human (cannot be done by the code)
+
+Last updated: 2026-12-03
+
+| ID | Task | Owner | Status | Evidence |
+|---|---|---|---|---|
+| M0.1 | Repo, plan, tracker, walkthrough | all | ✅ | `docs/` |
+| M1.1 | Hardened container start / exec / stop | Geetansh | ✅ | `runcheck/sandbox.py` |
+| M1.2 | Command denylist | Geetansh | ✅ | `sandbox.blocked`, 13 unit tests |
+| M1.3 | clone_repo, list_files, read_file | Geetansh | ✅ | `runcheck/tools.py` |
+| M1.4 | Sandbox tests on a live container | Geetansh | ✅ | `tests/test_docker.py::test_sandbox_limits` (caps 0, no mounts, 1 GiB cap, timeout kill, sudo denied) |
+| M2.1 | README planner (steps, Python version, check) | Luvya | ✅ | `runcheck/readme.py`, 3 unit tests |
+| M2.2 | Error classifier (all decision branches) | Luvya | ✅ | `runcheck/diagnose.py`, 10 unit tests |
+| M2.3 | Optional LLM planner / classifier | Luvya | 🟡 | `runcheck/llm.py` written; **not run live (no API key)** |
+| M3.1 | Repairs: install, import map, relax pin, closest file, switch image, import path | Vikas | ✅ | `runcheck/repair.py`, 6 unit tests |
+| M3.2 | PyPI lookup | Vikas | ✅ | `tools.pypi_info` |
+| M3.3 | Three success checks | Vikas | ✅ | `runcheck/checks.py`; all three verified in eval |
+| M3.4 | Agent loop with budgets and fix memory | Luvya | ✅ | `runcheck/agent.py` |
+| M3.5 | Report: guide, patch, run log | Vikas | ✅ | `runcheck/report.py`; sample in `eval/results/reports/` |
+| M3.6 | CLI with live step log | Vikas | ✅ | `runcheck` command |
+| M4.1 | Fault injector + 17 cases | Ravi | ✅ | `eval/fault_injector.py` (11 fixable, 3 unfixable, 3 clean) |
+| M4.2 | Baseline 1: plain script | Ravi | ✅ | `repair_enabled=False` |
+| M4.3 | Baseline 2: single-shot LLM | Ravi | 🟡 | Code ready (`llm_once`); **needs ANTHROPIC_API_KEY to run** |
+| M5.1 | Eval run + results | Ravi | ✅ | `eval/results/results.md`: 11/11 vs 0/11, 3/3 stops |
+| M5.2 | Report, ethics, limitations | Ravi | ✅ | `docs/REPORT.md` |
+| M5.3 | Architecture diagram, README | Luvya / Vikas | ✅ | `README.md`, `docs/IMPLEMENTATION_PLAN.md` §2 |
+| M6.1 | ~5 real classmate repos | Ravi | 👤 | `python -m eval.run_eval --repos URL,URL` |
+| M6.2 | User interviews | Ravi | 👤 | |
+| M6.3 | Demo video | Ravi | 👤 | Suggested script: run `runcheck eval/cases/multi_fault`, show report + patch, then `needs_secret` |
+| M6.4 | LLM ablation (`llm_once`, `runcheck+llm`) | Luvya | 👤 | `export ANTHROPIC_API_KEY=…; python -m eval.run_eval` |
+
+## Change log
+
+- 2026-12-03 — Plan, tracker and walkthrough created. Docker 29.9.2 started; `python:3.11-slim` pulled; pip verified working under `--cap-drop ALL --security-opt no-new-privileges`.
+- 2026-12-03 — Built sandbox, tools, planner, classifier, repairs, checks, loop, report, CLI. First end-to-end run: `multi_fault` verified with 2 fixes in 5.6 s.
+- 2026-12-03 — Eval v1 (14 cases): 8/10 broken repos verified. Both misses traced to our pytest template (no `conftest.py`). Fixed the template, added `local_import` repair (`python -m pytest` / `PYTHONPATH=.`) and its own case, added clean controls for web and tests.
+- 2026-12-03 — Eval v2 (17 cases): runcheck 11/11 verified, 3/3 correct stops, 3/3 clean with no false fixes; plain baseline 0/11. 36/36 tests pass.

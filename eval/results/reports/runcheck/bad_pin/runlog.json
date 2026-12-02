@@ -1,0 +1,92 @@
+{
+  "src": "eval/cases/bad_pin",
+  "status": "VERIFIED",
+  "reason": "script check passed",
+  "seconds": 1.9,
+  "planner": "rules",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from README)"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from README)"
+    ]
+  },
+  "fixes": [
+    {
+      "key": [
+        "relax",
+        "tabulate"
+      ],
+      "description": "Pinned `tabulate==99.0.0` is not installable here; unpin `tabulate` in requirements.txt",
+      "commands": [],
+      "edits": {
+        "requirements.txt": "pyyaml==6.0.2\ntabulate\n"
+      },
+      "replace": null,
+      "add_step": null,
+      "python": null,
+      "status": "verified"
+    }
+  ],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": false,
+      "code": 1,
+      "output": "Collecting pyyaml==6.0.2 (from -r requirements.txt (line 1))\n  Downloading PyYAML-6.0.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (2.1 kB)\nERROR: Could not find a version that satisfies the requirement tabulate==99.0.0 (from versions: 0.3, 0.4.2, 0.4.3, 0.4.4, 0.5, 0.5.1, 0.6, 0.7, 0.7.1, 0.7.2, 0.7.3, 0.7.4, 0.7.5, 0.7.6b0, 0.7.6rc0, 0.7.7, 0.8.0, 0.8.1, 0.8.2, 0.8.3, 0.8.4, 0.8.5, 0.8.6, 0.8.7, 0.8.8, 0.8.9, 0.8.10, 0.9.0, 0.10.0)\nERROR: No matching distribution found for tabulate==99.0.0\n",
+      "diagnosis": {
+        "kind": "BAD_PIN",
+        "detail": "tabulate==99.0.0",
+        "evidence": "ERROR: No matching distribution found for tabulate==99.0.0"
+      },
+      "fix": "Pinned `tabulate==99.0.0` is not installable here; unpin `tabulate` in requirements.txt"
+    },
+    {
+      "n": 2,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": true,
+      "code": 0,
+      "output": "Collecting pyyaml==6.0.2 (from -r requirements.txt (line 1))\n  Using cached PyYAML-6.0.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (2.1 kB)\nCollecting tabulate (from -r requirements.txt (line 2))\n  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 40.8/40.8 kB 1.3 MB/s eta 0:00:00\nDownloading PyYAML-6.0.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (736 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 736.8/736.8 kB 11.7 MB/s eta 0:00:00\nDownloading tabulate-0.10.0-py3-none-any.whl (39 kB)\nInstalling collected packages: tabulate, pyyaml\nSuccessfully installed pyyaml-6.0.2 tabulate-0.10.0\n",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "target": "check",
+      "cmd": "python main.py",
+      "ok": true,
+      "code": 0,
+      "output": "sentence               words\n-------------------  -------\nthe quick brown fox        4\njumps over                 2\nthe lazy dog               3\nTOTAL 9 words\n",
+      "diagnosis": null,
+      "fix": null
+    }
+  ]
+}

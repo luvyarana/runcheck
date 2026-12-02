@@ -1,0 +1,11 @@
+--- a/README.md
++++ b/README.md
+@@ -9,7 +9,7 @@
+ ```bash
+ git clone https://github.com/example/word-stats
+ cd word-stats
+-pip install -r requirement.txt
++pip install -r requirements.txt
+ python main.py
+ ```
+ 

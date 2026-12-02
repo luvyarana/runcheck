@@ -1,0 +1,56 @@
+{
+  "src": "eval/cases/conflict",
+  "status": "STOPPED",
+  "reason": "failed at step 1 (VERSION_CONFLICT)",
+  "seconds": 1.1,
+  "planner": "rules",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "web",
+      "cmd": "python app.py",
+      "expect": null,
+      "port": 5000,
+      "path": "/health"
+    },
+    "notes": [
+      "Python 3.11 (from default)"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "web",
+      "cmd": "python app.py",
+      "expect": null,
+      "port": 5000,
+      "path": "/health"
+    },
+    "notes": [
+      "Python 3.11 (from default)"
+    ]
+  },
+  "fixes": [],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": false,
+      "code": 1,
+      "output": "Collecting flask==3.0.3 (from -r requirements.txt (line 1))\n  Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)\nCollecting werkzeug==2.0.3 (from -r requirements.txt (line 2))\n  Downloading Werkzeug-2.0.3-py3-none-any.whl.metadata (4.5 kB)\nINFO: pip is looking at multiple versions of flask to determine which version is compatible with other requirements. This could take a while.\n\nThe conflict is caused by:\n    The user requested werkzeug==2.0.3\n    flask 3.0.3 depends on Werkzeug>=3.0.0\n\nTo fix this you could try to:\n1. loosen the range of package versions you've specified\n2. remove package versions to allow pip attempt to solve the dependency conflict\n\nERROR: Cannot install -r requirements.txt (line 1) and werkzeug==2.0.3 because these package versions have conflicting dependencies.\nERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts\n",
+      "diagnosis": {
+        "kind": "VERSION_CONFLICT",
+        "detail": "werkzeug",
+        "evidence": "ERROR: Cannot install -r requirements.txt (line 1) and werkzeug==2.0.3 because these package versions have conflicting dependencies."
+      },
+      "fix": null
+    }
+  ]
+}

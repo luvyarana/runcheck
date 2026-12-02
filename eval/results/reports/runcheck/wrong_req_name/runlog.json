@@ -1,0 +1,93 @@
+{
+  "src": "eval/cases/wrong_req_name",
+  "status": "VERIFIED",
+  "reason": "script check passed",
+  "seconds": 1.6,
+  "planner": "rules",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirement.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from README)"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from README)"
+    ]
+  },
+  "fixes": [
+    {
+      "key": [
+        "path",
+        "requirement.txt"
+      ],
+      "description": "`requirement.txt` does not exist; closest file is `requirements.txt`",
+      "commands": [],
+      "edits": {},
+      "replace": [
+        "requirement.txt",
+        "requirements.txt"
+      ],
+      "add_step": null,
+      "python": null,
+      "status": "verified"
+    }
+  ],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirement.txt",
+      "ok": false,
+      "code": 1,
+      "output": "ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirement.txt'\n",
+      "diagnosis": {
+        "kind": "MISSING_FILE",
+        "detail": "requirement.txt",
+        "evidence": "ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirement.txt'"
+      },
+      "fix": "`requirement.txt` does not exist; closest file is `requirements.txt`"
+    },
+    {
+      "n": 2,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": true,
+      "code": 0,
+      "output": "Collecting pyyaml==6.0.2 (from -r requirements.txt (line 1))\n  Downloading PyYAML-6.0.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (2.1 kB)\nCollecting tabulate==0.9.0 (from -r requirements.txt (line 2))\n  Downloading tabulate-0.9.0-py3-none-any.whl.metadata (34 kB)\nDownloading PyYAML-6.0.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (736 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 736.8/736.8 kB 5.9 MB/s eta 0:00:00\nDownloading tabulate-0.9.0-py3-none-any.whl (35 kB)\nInstalling collected packages: tabulate, pyyaml\nSuccessfully installed pyyaml-6.0.2 tabulate-0.9.0\n",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "target": "check",
+      "cmd": "python main.py",
+      "ok": true,
+      "code": 0,
+      "output": "sentence               words\n-------------------  -------\nthe quick brown fox        4\njumps over                 2\nthe lazy dog               3\nTOTAL 9 words\n",
+      "diagnosis": null,
+      "fix": null
+    }
+  ]
+}

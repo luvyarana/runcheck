@@ -1,0 +1,56 @@
+{
+  "src": "eval/cases/wrong_req_name",
+  "status": "STOPPED",
+  "reason": "failed at step 1 (MISSING_FILE)",
+  "seconds": 0.9,
+  "planner": "rules",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirement.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from README)"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirement.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from README)"
+    ]
+  },
+  "fixes": [],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirement.txt",
+      "ok": false,
+      "code": 1,
+      "output": "ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirement.txt'\n",
+      "diagnosis": {
+        "kind": "MISSING_FILE",
+        "detail": "requirement.txt",
+        "evidence": "ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirement.txt'"
+      },
+      "fix": null
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "src": "eval/cases/conflict",
+  "status": "VERIFIED",
+  "reason": "web check passed",
+  "seconds": 3.4,
+  "planner": "rules",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "web",
+      "cmd": "python app.py",
+      "expect": null,
+      "port": 5000,
+      "path": "/health"
+    },
+    "notes": [
+      "Python 3.11 (from default)"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "web",
+      "cmd": "python app.py",
+      "expect": null,
+      "port": 5000,
+      "path": "/health"
+    },
+    "notes": [
+      "Python 3.11 (from default)"
+    ]
+  },
+  "fixes": [
+    {
+      "key": [
+        "relax",
+        [
+          "werkzeug"
+        ]
+      ],
+      "description": "Conflicting pins (werkzeug); unpin them in requirements.txt",
+      "commands": [],
+      "edits": {
+        "requirements.txt": "flask==3.0.3\nwerkzeug\n"
+      },
+      "replace": null,
+      "add_step": null,
+      "python": null,
+      "status": "verified"
+    }
+  ],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": false,
+      "code": 1,
+      "output": "Collecting flask==3.0.3 (from -r requirements.txt (line 1))\n  Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)\nCollecting werkzeug==2.0.3 (from -r requirements.txt (line 2))\n  Downloading Werkzeug-2.0.3-py3-none-any.whl.metadata (4.5 kB)\nINFO: pip is looking at multiple versions of flask to determine which version is compatible with other requirements. This could take a while.\n\nThe conflict is caused by:\n    The user requested werkzeug==2.0.3\n    flask 3.0.3 depends on Werkzeug>=3.0.0\n\nTo fix this you could try to:\n1. loosen the range of package versions you've specified\n2. remove package versions to allow pip attempt to solve the dependency conflict\n\nERROR: Cannot install -r requirements.txt (line 1) and werkzeug==2.0.3 because these package versions have conflicting dependencies.\nERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts\n",
+      "diagnosis": {
+        "kind": "VERSION_CONFLICT",
+        "detail": "werkzeug",
+        "evidence": "ERROR: Cannot install -r requirements.txt (line 1) and werkzeug==2.0.3 because these package versions have conflicting dependencies."
+      },
+      "fix": "Conflicting pins (werkzeug); unpin them in requirements.txt"
+    },
+    {
+      "n": 2,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": true,
+      "code": 0,
+      "output": "Collecting flask==3.0.3 (from -r requirements.txt (line 1))\n  Using cached flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)\nCollecting werkzeug (from -r requirements.txt (line 2))\n  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)\nCollecting Jinja2>=3.1.2 (from flask==3.0.3->-r requirements.txt (line 1))\n  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)\nCollecting itsdangerous>=2.1.2 (from flask==3.0.3->-r requirements.txt (line 1))\n  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)\nCollecting click>=8.1.3 (from flask==3.0.3->-r requirements.txt (line 1))\n  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)\nCollecting blinker>=1.6.2 (from flask==3.0.3->-r requirements.txt (line 1))\n  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)\nCollecting markupsafe>=2.1.1 (from werkzeug->-r requirements.txt (line 2))\n  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)\nDownloading flask-3.0.3-py3-none-any.whl (101 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 101.7/101.7 kB 3.9 MB/s eta 0:00:00\nDownloading werkzeug-3.1.9-py3-none-any.whl (228 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 228.7/228.7 kB 7.9 MB/s eta 0:00:00\nDownloading blinker-1.9.0-py3-none-any.whl (8.5 kB)\nDownloading click-8.5.1-py3-none-any.whl (126 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 126.2/126.2 kB 11.9 MB/s eta 0:00:00\nDownloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)\nDownloading jinja2-3.1.6-py3-none-any.whl (134 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 134.9/134.9 kB 13.8 MB/s eta 0:00:00\nDownloading markupsafe-3.0.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)\nInstalling collected packages: markupsafe, itsdangerous, click, blinker, werkzeug, Jinja2, flask\nSuccessfully installed Jinja2-3.1.6 blinker-1.9.0 click-8.5.1 flask-3.0.3 itsdangerous-2.2.0 markupsafe-3.0.4 werkzeug-3.1.9\n",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "target": "check",
+      "cmd": "python app.py",
+      "ok": true,
+      "code": 0,
+      "output": " * Serving Flask app 'app'\n * Debug mode: off\n\u001b[31m\u001b[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\u001b[0m\n * Running on all addresses (0.0.0.0)\n * Running on http://127.0.0.1:5000\n * Running on http://172.17.0.2:5000\n\u001b[33mPress CTRL+C to quit\u001b[0m\n127.0.0.1 - - [02/Dec/2026 22:41:07] \"GET /health HTTP/1.1\" 200 -\n\n[health] GET :5000/health -> HTTP 200",
+      "diagnosis": null,
+      "fix": null
+    }
+  ]
+}

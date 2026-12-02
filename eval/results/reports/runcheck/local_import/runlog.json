@@ -1,0 +1,93 @@
+{
+  "src": "eval/cases/local_import",
+  "status": "VERIFIED",
+  "reason": "tests check passed",
+  "seconds": 1.7,
+  "planner": "rules",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "tests",
+      "cmd": "pytest",
+      "expect": null,
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from default)"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "tests",
+      "cmd": "python -m pytest",
+      "expect": null,
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from default)"
+    ]
+  },
+  "fixes": [
+    {
+      "key": [
+        "pythonpath",
+        "mathlib"
+      ],
+      "description": "`mathlib` is a local package pytest cannot import; run `python -m pytest`",
+      "commands": [],
+      "edits": {},
+      "replace": [
+        "pytest",
+        "python -m pytest"
+      ],
+      "add_step": null,
+      "python": null,
+      "status": "verified"
+    }
+  ],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": true,
+      "code": 0,
+      "output": "Collecting pytest==8.3.3 (from -r requirements.txt (line 1))\n  Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)\nCollecting iniconfig (from pytest==8.3.3->-r requirements.txt (line 1))\n  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)\nRequirement already satisfied: packaging in /usr/local/lib/python3.11/site-packages (from pytest==8.3.3->-r requirements.txt (line 1)) (26.4)\nCollecting pluggy<2,>=1.5 (from pytest==8.3.3->-r requirements.txt (line 1))\n  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)\nDownloading pytest-8.3.3-py3-none-any.whl (342 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 342.3/342.3 kB 6.8 MB/s eta 0:00:00\nDownloading pluggy-1.7.0-py3-none-any.whl (27 kB)\nDownloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)\nInstalling collected packages: pluggy, iniconfig, pytest\nSuccessfully installed iniconfig-2.3.1 pluggy-1.7.0 pytest-8.3.3\n",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "target": "check",
+      "cmd": "pytest",
+      "ok": false,
+      "code": 2,
+      "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.7.0\nrootdir: /work\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n____________________ ERROR collecting tests/test_mathlib.py ____________________\nImportError while importing test module '/work/tests/test_mathlib.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_mathlib.py:1: in <module>\n    from mathlib import clamp, mean\nE   ModuleNotFoundError: No module named 'mathlib'\n=========================== short test summary info ============================\nERROR tests/test_mathlib.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.03s ===============================\n",
+      "diagnosis": {
+        "kind": "MISSING_MODULE",
+        "detail": "mathlib",
+        "evidence": "E   ModuleNotFoundError: No module named 'mathlib'"
+      },
+      "fix": "`mathlib` is a local package pytest cannot import; run `python -m pytest`"
+    },
+    {
+      "n": 3,
+      "target": "check",
+      "cmd": "python -m pytest",
+      "ok": true,
+      "code": 0,
+      "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.7.0\nrootdir: /work\ncollected 2 items\n\ntests/test_mathlib.py ..                                                 [100%]\n\n============================== 2 passed in 0.00s ===============================\n",
+      "diagnosis": null,
+      "fix": null
+    }
+  ]
+}

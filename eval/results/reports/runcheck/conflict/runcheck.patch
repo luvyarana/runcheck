@@ -1,0 +1,6 @@
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,2 +1,2 @@
+ flask==3.0.3
+-werkzeug==2.0.3
++werkzeug

@@ -1,0 +1,5 @@
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1 +1,2 @@
+ pyyaml==6.0.2
++tabulate
