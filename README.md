@@ -20,13 +20,13 @@ flowchart LR
 
 - Docker (running)
 - Python 3.11+
-- Optional: `ANTHROPIC_API_KEY` for the Claude planner (`--llm`). Without it RunCheck uses its rule-based planner.
+- Optional, for `--llm`: `ANTHROPIC_API_KEY` (Claude) or `GEMINI_API_KEY` (Gemini, free tier from Google AI Studio). Without either, RunCheck uses its rule-based planner. With both, `RUNCHECK_PROVIDER=anthropic|gemini` picks one; `RUNCHECK_MODEL` / `RUNCHECK_GEMINI_MODEL` override the model.
 
 ## Install
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e '.[dev,llm]'
+pip install -e '.[dev,llm,gemini]'
 ```
 
 ## Run
