@@ -90,5 +90,8 @@ def pypi_versions(pkg: str) -> list[str]:
 
 def package_for_import(module: str) -> str:
     """Map an import name to the PyPI package to install."""
-    top = module.split(".")[0]
-    return IMPORT_TO_PKG.get(module) or IMPORT_TO_PKG.get(top) or top
+    parts = module.split(".")
+    if parts[0] in ("google", "azure") and len(parts) >= 2:  # namespace packages: google.cloud.firestore
+        tail = parts[1:3] if parts[:2] == ["google", "cloud"] and len(parts) > 2 else parts[1:2]
+        return IMPORT_TO_PKG.get(".".join(parts[:2])) or "-".join([parts[0], *tail])
+    return IMPORT_TO_PKG.get(module) or IMPORT_TO_PKG.get(parts[0]) or parts[0]

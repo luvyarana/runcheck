@@ -64,6 +64,11 @@ def diagnose(res: Result, check_type: str | None = None) -> Diagnosis:
         m = re.search(pattern, out)
         if m:
             detail = m.group(1) if m.groups() else m.group(0)
+            if kind == "MISSING_MODULE":  # `from google.cloud import firestore` only reports 'google'
+                full = re.search(rf"^\s*(?:from\s+({re.escape(detail)}(?:\.\w+)*)\s+import\s+(\w+)|import\s+({re.escape(detail)}(?:\.\w+)+))",
+                                 out, re.M)
+                if full:
+                    detail = full.group(3) or (f"{full.group(1)}.{full.group(2)}" if full.group(1) != detail else detail)
             if kind == "VERSION_CONFLICT":
                 detail = ",".join(sorted(set(re.findall(r"The user requested ([\w.\-]+)", out))))
             return Diagnosis(kind, detail, _line(out, m))
