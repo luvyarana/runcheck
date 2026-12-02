@@ -155,3 +155,43 @@ def test_clone_rejects_bad_sources(tmp_path):
 def test_read_file_cannot_escape(tmp_path):
     with pytest.raises(ValueError):
         read_file(str(tmp_path), "../../etc/passwd")
+
+
+# --- found on real repos (Geetansh's GitHub, 2026-12-03) ----------------------------
+def test_utf16_requirements_are_readable(tmp_path):
+    from runcheck.tools import read_text
+    (tmp_path / "requirements.txt").write_bytes("Django==5.0\r\n".encode("utf-16"))
+    assert read_text(tmp_path / "requirements.txt").strip() == "Django==5.0"
+
+
+def test_stops_on_author_machine_path_and_prompts():
+    d = diagnose(res("FileNotFoundError: [Errno 2] No such file or directory: '/Users/someone/Downloads/data'"))
+    assert (d.kind, d.detail) == ("HARDCODED_PATH", "/Users/someone/Downloads/data")
+    assert diagnose(res("EOFError: EOF when reading a line")).kind == "NEEDS_INPUT"
+
+
+def test_readme_wrapped_in_markdown_fence_and_django(tmp_path):
+    text = ("```markdown\n# CRM\n```\n````\nsetup\n```bash\npython -m venv env\n```\n```bash\n"
+            "pip install -r requirements.txt\n````\n```bash\npython manage.py migrate\n```\n"
+            "```bash\npython manage.py runserver\n```\n```bash\npython manage.py createsuperuser\n```\n")
+    p = readme.plan(text, str(tmp_path), ["manage.py", "requirements.txt"])
+    assert p.steps == ["pip install -r requirements.txt", "python manage.py migrate"]
+    assert (p.check.type, p.check.cmd, p.check.port) == ("web", "python manage.py runserver 0.0.0.0:8000", 8000)
+
+
+def test_server_is_the_check_even_when_a_client_follows(tmp_path):
+    text = "```bash\npip install fastapi uvicorn\nuvicorn app:app --port 8000\npython client.py\n```"
+    p = readme.plan(text, str(tmp_path), ["app.py", "client.py"])
+    assert p.check.type == "web" and p.check.cmd.startswith("uvicorn app:app")
+
+
+def test_namespace_package_and_env_prefixed_server(tmp_path):
+    out = 'File "/work/seed.py", line 10\n    from google.cloud import firestore\nModuleNotFoundError: No module named \'google\''
+    d = diagnose(res(out))
+    assert d.detail == "google.cloud.firestore"
+    assert package_for_import(d.detail) == "google-cloud-firestore"
+    assert package_for_import("azure.storage") == "azure-storage"
+    text = "```bash\npip install fastapi uvicorn\nPYTHONPATH=. uvicorn pkg.app:app --port 8000\npython client.py\n```"
+    p = readme.plan(text, str(tmp_path), ["pkg/app.py", "client.py"])
+    assert p.steps == ["pip install fastapi uvicorn"]
+    assert p.check.type == "web" and p.check.cmd.startswith("PYTHONPATH=. uvicorn")
