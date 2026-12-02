@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass, field
 
 from .diagnose import Diagnosis
-from .tools import package_for_import, pypi_info
+from .tools import package_for_import, pypi_info, read_text
 
 REMOVED_STDLIB = {"distutils", "imp", "asynchat", "asyncore", "smtpd", "telnetlib", "cgi", "pipes"}
 SERVER_TOOLS = {"pytest", "flask", "uvicorn", "gunicorn", "streamlit", "black", "ruff", "mypy", "jupyter"}
@@ -39,7 +39,7 @@ def _ver(v: str) -> tuple:
 
 def _read(ctx, rel):
     p = os.path.join(ctx.work, rel)
-    return open(p).read() if os.path.isfile(p) else ""
+    return read_text(p).replace("\r\n", "\n") if os.path.isfile(p) else ""
 
 
 def _req_file(ctx) -> str:

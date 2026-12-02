@@ -51,11 +51,19 @@ def list_files(root: str, limit: int = 2000) -> list[str]:
     return out
 
 
+def read_text(path) -> str:
+    """Decode a text file, honouring UTF-16 BOMs (what PowerShell's `pip freeze > requirements.txt` writes)."""
+    data = Path(path).read_bytes()
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return data.decode("utf-16", errors="replace")
+    return data.decode("utf-8-sig", errors="replace")
+
+
 def read_file(root: str, rel: str, max_bytes: int = 100_000) -> str:
     path = (Path(root) / rel).resolve()
     if not path.is_relative_to(Path(root).resolve()):
         raise ValueError(f"path escapes repo: {rel}")
-    return path.read_text(errors="replace")[:max_bytes] if path.is_file() else ""
+    return read_text(path)[:max_bytes] if path.is_file() else ""
 
 
 def find_readme(root: str) -> str:

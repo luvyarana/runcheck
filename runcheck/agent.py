@@ -12,7 +12,7 @@ from .checks import run_check
 from .diagnose import diagnose
 from .repair import STOP_REASONS, Context, Fix, repair
 from .sandbox import Sandbox
-from .tools import clone_repo, find_readme, list_files, read_file
+from .tools import clone_repo, find_readme, list_files, read_file, read_text
 
 
 @dataclass
@@ -140,7 +140,7 @@ def apply_fix(fix: Fix, sb: Sandbox, plan: rules.Plan, res: RunResult, work: str
             plan.steps[i] = plan.steps[i].replace(old, new)
         if res.readme_name:  # propose the same correction in the README
             p = os.path.join(work, res.readme_name)
-            text = open(p).read()
+            text = read_text(p)
             if old in text:
                 open(p, "w").write(text.replace(old, new))
     if fix.add_step:

@@ -5,15 +5,15 @@ import os
 from dataclasses import asdict
 
 from .agent import RunResult
-from .tools import list_files
+from .tools import list_files, read_text
 
 
 def make_patch(pristine: str, work: str) -> str:
     chunks = []
     for rel in sorted(set(list_files(pristine)) | set(list_files(work))):
         a, b = os.path.join(pristine, rel), os.path.join(work, rel)
-        old = open(a, errors="replace").read().splitlines(True) if os.path.isfile(a) else []
-        new = open(b, errors="replace").read().splitlines(True) if os.path.isfile(b) else []
+        old = read_text(a).splitlines(True) if os.path.isfile(a) else []
+        new = read_text(b).splitlines(True) if os.path.isfile(b) else []
         if old != new:
             chunks += difflib.unified_diff(old, new, f"a/{rel}" if old else "/dev/null", f"b/{rel}")
     return "".join(chunks)
