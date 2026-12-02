@@ -127,6 +127,10 @@ def plan(readme: str, root: str, files: list[str]) -> Plan:
     py, py_src = python_version(readme, root)
     notes = [f"Python {py} (from {py_src})"]
     final_idx = max((i for i, c in enumerate(cmds) if kind(c) in ("run", "test")), default=None)
+    servers = [i for i, c in enumerate(cmds) if kind(c) == "run" and WEB_CMD.search(c)]
+    if servers and servers[-1] != final_idx:  # the server proves the project runs; later commands are clients
+        notes.append("check is the server; skipped after it: " + ", ".join(cmds[servers[-1] + 1:]))
+        final_idx = servers[-1]
 
     # Fold cd/export into a prefix, since each docker exec starts a fresh shell.
     steps, prefix = [], []
