@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/wrong_python`
 **Result:** **VERIFIED** - tests check passed
-**Planner:** rules · **Commands run:** 4 · **Fixes:** 1 · **Time:** 3.6s
+**Planner:** rules · **Commands run:** 4 · **Fixes:** 1 · **Time:** 4.5s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

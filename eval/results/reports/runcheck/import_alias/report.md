@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/import_alias`
 **Result:** **VERIFIED** - script check passed
-**Planner:** rules · **Commands run:** 4 · **Fixes:** 1 · **Time:** 2.4s
+**Planner:** rules · **Commands run:** 4 · **Fixes:** 1 · **Time:** 3.2s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

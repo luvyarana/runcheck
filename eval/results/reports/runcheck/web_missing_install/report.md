@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/web_missing_install`
 **Result:** **VERIFIED** - web check passed
-**Planner:** rules · **Commands run:** 3 · **Fixes:** 1 · **Time:** 4.2s
+**Planner:** rules · **Commands run:** 3 · **Fixes:** 1 · **Time:** 5.8s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

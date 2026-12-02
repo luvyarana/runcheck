@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/needs_secret`
 **Result:** **STOPPED** - failed at check (NEEDS_SECRET)
-**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 1.4s
+**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 2.1s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

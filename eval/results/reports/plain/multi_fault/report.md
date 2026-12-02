@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/multi_fault`
 **Result:** **STOPPED** - failed at check (MISSING_FILE)
-**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 1.3s
+**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 1.8s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

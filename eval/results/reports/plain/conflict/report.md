@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/conflict`
 **Result:** **STOPPED** - failed at step 1 (VERSION_CONFLICT)
-**Planner:** rules · **Commands run:** 1 · **Fixes:** 0 · **Time:** 1.1s
+**Planner:** rules · **Commands run:** 1 · **Fixes:** 0 · **Time:** 1.7s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

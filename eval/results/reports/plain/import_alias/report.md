@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/import_alias`
 **Result:** **STOPPED** - failed at check (MISSING_MODULE)
-**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 1.2s
+**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 1.4s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

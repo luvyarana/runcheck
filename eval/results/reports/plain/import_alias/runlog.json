@@ -2,7 +2,7 @@
   "src": "eval/cases/import_alias",
   "status": "STOPPED",
   "reason": "failed at check (MISSING_MODULE)",
-  "seconds": 1.2,
+  "seconds": 1.4,
   "planner": "rules",
   "original_plan": {
     "python": "3.11",

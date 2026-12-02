@@ -2,8 +2,8 @@
 
 | System | Broken repos verified-running | Unfixable repos stopped correctly | Clean controls verified, no false fixes | Manual steps avoided (fixes in verified runs) | Mean time |
 |---|---|---|---|---|---|
-| plain | 0/11 (0%) | 3/3 (100%) | 3/3 (100%) | 0 total, 0.0 per repo | 5.0s |
-| runcheck | 11/11 (100%) | 3/3 (100%) | 3/3 (100%) | 12 total, 1.1 per repo | 5.8s |
+| plain | 0/11 (0%) | 3/3 (100%) | 3/3 (100%) | 0 total, 0.0 per repo | 5.6s |
+| runcheck | 11/11 (100%) | 3/3 (100%) | 3/3 (100%) | 12 total, 1.1 per repo | 6.7s |
 
 Skipped (no ANTHROPIC_API_KEY): llm_once, runcheck+llm.
 
