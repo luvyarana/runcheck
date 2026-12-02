@@ -44,7 +44,7 @@ def extract_commands(readme: str) -> list[str]:
     cmds = []
     for _, line in sorted(found, key=lambda x: x[0]):
         line = re.sub(r"^\s*(\$|>|#\s)\s*", "", line).split(" #")[0].strip()
-        if not line or SKIP.match(line) or not line.split()[0] in KNOWN_HEADS:
+        if not line or SKIP.match(line) or head(line) not in KNOWN_HEADS:
             continue
         line = re.sub(r"^pip3\b", "pip", line)
         if line not in cmds:
@@ -52,13 +52,21 @@ def extract_commands(readme: str) -> list[str]:
     return cmds
 
 
+def head(cmd: str) -> str:
+    """First real word of a command, past any leading VAR=value assignments."""
+    for w in cmd.split():
+        if not re.match(r"^[A-Za-z_]\w*=", w):
+            return w
+    return ""
+
+
 def kind(cmd: str) -> str:
-    head = cmd.split()[0]
-    if head in ("pip", "apt-get", "apt") or "pip install" in cmd:
+    h = head(cmd)
+    if h in ("pip", "apt-get", "apt") or "pip install" in cmd:
         return "install"
-    if head == "pytest" or re.search(r"-m\s+(pytest|unittest)\b", cmd):
+    if h == "pytest" or re.search(r"-m\s+(pytest|unittest)\b", cmd):
         return "test"
-    if head in ("cd", "export"):
+    if h in ("", "cd", "export"):
         return "env"
     return "run"
 

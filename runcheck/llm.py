@@ -8,7 +8,7 @@ import os
 import re
 
 from .diagnose import KINDS, Diagnosis
-from .readme import KNOWN_HEADS, SUPPORTED_PY, Check, Plan, infer_check, kind, server_cmd
+from .readme import KNOWN_HEADS, SUPPORTED_PY, Check, Plan, head, infer_check, kind, server_cmd
 
 MODEL = os.environ.get("RUNCHECK_MODEL", "claude-opus-5-5")
 SYSTEM = (
@@ -68,7 +68,7 @@ def plan(readme: str, files: list[str], root: str) -> Plan | None:
     )
     if not data or not isinstance(data.get("check"), dict):
         return None
-    ok = lambda c: isinstance(c, str) and c.strip() and c.split()[0] in KNOWN_HEADS and kind(c) != "env"
+    ok = lambda c: isinstance(c, str) and c.strip() and head(c) in KNOWN_HEADS and kind(c) != "env"
     steps = [s for s in data.get("steps", []) if ok(s)]
     c = data["check"]
     if not ok(c.get("cmd")) or c.get("type") not in ("script", "web", "tests"):
