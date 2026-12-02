@@ -96,7 +96,7 @@ pytest
 python -m eval.run_eval
 ```
 
-The eval builds 14 controlled cases (`eval/fault_injector.py`), runs RunCheck and the baselines, and writes `eval/results/results.md`. Add real repos with `--repos URL,URL`.
+The eval builds 17 controlled cases (`eval/fault_injector.py`), runs RunCheck and the baselines, and writes `eval/results/results.md`. Real repos: `--repos URL,URL --out eval/results_real`.
 
 ## Docs
 
@@ -104,6 +104,7 @@ The eval builds 14 controlled cases (`eval/fault_injector.py`), runs RunCheck an
 - [Tracker](docs/TRACKER.md)
 - [Walkthrough](docs/WALKTHROUGH.md)
 - [Report](docs/REPORT.md)
+- [Interview guide](docs/INTERVIEW_GUIDE.md)
 
 ## Team
 

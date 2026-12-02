@@ -85,7 +85,31 @@ Each system gets a fresh container per repo, a 60 s per-command timeout, 30 comm
 
 - **They show** the loop works end to end on every decision branch in the proposal, with no false fixes on clean repos and no looping on unfixable ones. The hang case costs one full timeout (≈ 61 s); every other case finishes in under 10 s.
 - **They do not show** real-world accuracy. We designed these faults and wrote the rules that fix them, so 100% is the expected ceiling, not a claim about real repos. The first run of this eval was itself informative: our pytest template lacked a `conftest.py`, so pytest could not import the package. RunCheck correctly refused to "install" a local module and stopped. We fixed the template and added that failure as its own case (`local_import`), which RunCheck now repairs with `python -m pytest`.
-- **Still to do:** run ~5 real classmate repos with `python -m eval.run_eval --repos URL,...`, and run both LLM systems once an API key is available. They plug into the same table.
+- **Still to do:** run both LLM systems once an API key is available. They plug into the same table.
+
+### 3.4 Real repos: five public Python repos by a classmate
+
+We ran RunCheck on every public Python repo of our teammate Geetansh (`github.com/geetxnshgoyal`) that fits the MVP scope (Python plus `requirements.txt` or pip commands in the README). Nobody edited these repos for the test. Results are in `eval/results_real/`.
+
+**First pass (v1)** exposed three RunCheck bugs, none of which the controlled cases had:
+
+1. `django-crm`'s `requirements.txt` is UTF-16. That is what Windows PowerShell writes for `pip freeze > requirements.txt`, and RunCheck crashed reading it.
+2. Its README is wrapped in a ```` ```markdown ```` fence, so the fenced-block parser found no commands. RunCheck also did not know Django's `runserver` is a web server.
+3. `cyber-incident` starts its server with `PYTHONPATH=. uvicorn …`; the planner dropped commands that begin with an environment variable. `spook` imports `from google.cloud import firestore`; RunCheck installed the unrelated package `google` instead of `google-cloud-firestore`.
+
+All three were fixed in shared code with regression tests (`tests/test_units.py`, "found on real repos").
+
+**Final pass:**
+
+| Repo | What it is | RunCheck | Plain baseline | Right answer? |
+|---|---|---|---|---|
+| django-crm | Django CRM | **VERIFIED**: `runserver` answers on :8000 | VERIFIED | ✅ |
+| cyber-incident | FastAPI incident-response env | **VERIFIED**: uvicorn answers on :8000 | VERIFIED | ✅ |
+| spook | Google Cloud service | **STOPPED**: installed `google-cloud-firestore`, then needs GCP credentials | stopped at `No module named 'google'` (wrong reason) | ✅ correct stop |
+| uidai | Aadhaar data analysis | **STOPPED**: code reads `/Users/…/Downloads/…`; the dataset is not in the repo | stopped, unexplained | ✅ correct stop |
+| Instagram-CLI-python | Interactive Instagram client | **STOPPED**: waits for a keyboard login | stopped, unexplained | ✅ correct stop |
+
+**What we learned.** On real student repos the common failures were missing data, secrets and interactive logins. These are exactly the cases where the honest answer is "stop and say why". RunCheck gave a correct, specific reason on all three. The plain baseline only shows an exit code. The two repos that could run did run, and both systems verified them once the planner could read their READMEs. The planner improvements helped the baseline too, because both use it. The gap between the systems on real repos is therefore mostly **diagnosis quality**, not repair count: RunCheck made 1 repair here (`spook`), against 12 on the controlled set. Five repos from one author is a small sample, so we do not claim a success rate for real repos.
 
 ## 4. Ethics
 
@@ -97,7 +121,8 @@ Each system gets a fresh container per repo, a 60 s per-command timeout, 30 comm
 
 ## 5. Limitations
 
-- **Controlled cases are easier than real repos.** Each case has one or two faults we designed. Results on real classmate repos (to be added by Ravi) will be lower, and are reported separately.
+- **Controlled cases are easier than real repos.** Each case has one or two faults we designed. The real-repo sample (§3.4) is 5 repos from one author: enough to find bugs, too small for a success rate.
+- **Data and credentials.** Many real projects need a dataset or cloud account that is not in the repo. RunCheck stops on these by design.
 - **Network is open** inside the container so pip can reach PyPI. A PyPI-only egress proxy is the next step.
 - **Scope:** Python, `requirements.txt` and pip only. Poetry, conda, system libraries (`apt`), databases and multi-service apps are out of scope.
 - **Unpinning is a blunt fix.** It makes installs succeed, but the newest version may behave differently from what the author used. The patch shows every unpin so a human can choose a version.
