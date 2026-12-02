@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from .sandbox import Result
 
 FIXABLE = {"MISSING_MODULE", "MISSING_COMMAND", "BAD_PIN", "VERSION_CONFLICT", "WRONG_PYTHON", "MISSING_FILE"}
-STOP = {"NEEDS_SECRET", "NEEDS_GPU", "HANG", "DENIED", "OOM", "OUTPUT_MISMATCH", "TEST_FAILURES", "UNKNOWN"}
+STOP = {"NEEDS_SECRET", "NEEDS_GPU", "HARDCODED_PATH", "NEEDS_INPUT", "HANG", "DENIED", "OOM", "OUTPUT_MISMATCH", "TEST_FAILURES", "UNKNOWN"}
 KINDS = FIXABLE | STOP
 SECRET_NAME = r"[A-Z0-9_]*(?:API_KEY|_KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*"
 
@@ -42,8 +42,12 @@ def diagnose(res: Result, check_type: str | None = None) -> Diagnosis:
         ("NEEDS_SECRET", rf"\b({SECRET_NAME})\b[^\n]{{0,60}}(?:not set|is not set|missing|must be set|required|environment variable)"),
         ("NEEDS_SECRET", r"(api_key client option must be set|Incorrect API key|AuthenticationError|invalid_api_key)"),
         ("NEEDS_SECRET", r"No such file or directory: '([^']*\.env)'"),
+        ("NEEDS_SECRET", r"(DefaultCredentialsError|Could not automatically determine credentials)"),
         ("NEEDS_GPU", r"(No CUDA GPUs are available|Torch not compiled with CUDA|CUDA (?:driver|device|is not available)[^\n]*"
                       r"|nvidia-smi[^\n]*not found|GPU[^\n]{0,40}(?:required|not available|not found))"),
+        # A path on the author's own machine: the data is not in the repo, so no file rename can fix it.
+        ("HARDCODED_PATH", r"No such file or directory: '((?:/Users/|/home/|[A-Za-z]:\\\\|~/)[^']+)'"),
+        ("NEEDS_INPUT", r"EOFError: EOF when reading a line|getpass[^\n]*(?:Warning|EOF)"),
         ("MISSING_MODULE", r"No module named '([\w.]+)'"),
         ("WRONG_PYTHON", r"requires a different Python|Requires-Python [^\n]*"),
         ("BAD_PIN", r"No matching distribution found for ([^\s]+)"),
