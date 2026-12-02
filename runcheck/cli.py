@@ -32,7 +32,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="runcheck", description=__doc__)
     ap.add_argument("src", help="public GitHub/GitLab https URL, or a local directory")
     ap.add_argument("--out", help="output folder (default: runcheck-out/<repo>)")
-    ap.add_argument("--llm", action="store_true", help="use Claude for planning and unknown errors (needs ANTHROPIC_API_KEY)")
+    ap.add_argument("--llm", action="store_true", help="use an LLM for planning and unknown errors (needs ANTHROPIC_API_KEY or GEMINI_API_KEY)")
     ap.add_argument("--check", choices=["script", "web", "tests"], dest="type", help="override the success check type")
     ap.add_argument("--cmd", help="override the success check command")
     ap.add_argument("--expect", help="text the script must print")
@@ -48,7 +48,7 @@ def main(argv=None):
     if not shutil.which("docker"):
         sys.exit("runcheck: docker not found. Install Docker and start it.")
     if a.llm and not llm.available():
-        print("runcheck: --llm needs `pip install anthropic` and ANTHROPIC_API_KEY; using rules only.")
+        print("runcheck: --llm needs ANTHROPIC_API_KEY (pip install anthropic) or GEMINI_API_KEY (pip install google-genai); using rules only.")
     name = re.sub(r"\.git$", "", os.path.basename(a.src.rstrip("/"))) or "repo"
     out = a.out or os.path.join("runcheck-out", name)
     overrides = {k: getattr(a, k) for k in ("type", "cmd", "expect", "port", "path", "python")}

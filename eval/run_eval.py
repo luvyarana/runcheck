@@ -3,9 +3,9 @@
 python -m eval.run_eval [--cases a,b] [--repos URL,URL]
 Systems:
   plain      - baseline 1: run the README commands once, in order, same success check, no repair
-  llm_once   - baseline 2: one Claude call writes the setup plan, run once, no repair (needs ANTHROPIC_API_KEY)
+  llm_once   - baseline 2: one LLM call writes the setup plan, run once, no repair (needs ANTHROPIC_API_KEY or GEMINI_API_KEY)
   runcheck   - the agent, rule mode
-  runcheck+llm - the agent with the Claude planner/classifier (needs ANTHROPIC_API_KEY)
+  runcheck+llm - the agent with the LLM planner/classifier (same keys)
 """
 import argparse
 import json
@@ -96,7 +96,7 @@ def summary(rows, systems, skipped):
                   f"{pct(sum(r['correct'] for r in stops), len(stops))} | {pct(sum(r['correct'] and not r['fixes'] for r in clean), len(clean))} | "
                   f"{fixes} total, {fixes / len(broken):.1f} per repo | {mean_t:.1f}s |" if broken else f"| {s} | - | - | - | - | - |")
     if skipped:
-        md += ["", f"Skipped (no ANTHROPIC_API_KEY): {', '.join(skipped)}."]
+        md += ["", f"Skipped (no LLM API key): {', '.join(skipped)}."]
     md += ["", "## Per case", "", "| System | Case | Expected | Status | Correct | Fixes | Reason |", "|---|---|---|---|---|---|---|"]
     md += [f"| {r['system']} | {r['case']} | {r['expected']} | {r['status']} | {'yes' if r['correct'] else 'no'} | "
            f"{r['fixes']} | {r['reason']} |" for r in rows]
