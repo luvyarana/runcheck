@@ -1,6 +1,6 @@
 # RunCheck — Tracker
 
-Legend: ✅ done · 🟡 in progress · ⬜ not started · 👤 needs a human (cannot be done by the code)
+Legend: ✅ done · 🟡 in progress · ⬜ not started · 👤 needs a human (cannot be done by the code) · ➖ dropped
 
 Last updated: 2026-12-03
 
@@ -26,9 +26,9 @@ Last updated: 2026-12-03
 | M5.1 | Eval run + results | Ravi | ✅ | `eval/results/results.md`: 11/11 vs 0/11, 3/3 stops |
 | M5.2 | Report, ethics, limitations | Ravi | ✅ | `docs/REPORT.md` |
 | M5.3 | Architecture diagram, README | Luvya / Vikas | ✅ | `README.md`, `docs/IMPLEMENTATION_PLAN.md` §2 |
-| M6.1 | ~5 real classmate repos | Ravi | 👤 | `python -m eval.run_eval --repos URL,URL` |
-| M6.2 | User interviews | Ravi | 👤 | |
-| M6.3 | Demo video | Ravi | 👤 | Suggested script: run `runcheck eval/cases/multi_fault`, show report + patch, then `needs_secret` |
+| M6.1 | 5 real classmate repos | Ravi | ✅ | `eval/results_real/`: 2 verified, 3 correct stops; 3 RunCheck bugs found and fixed |
+| M6.2 | User interviews | Ravi | 👤 | Guide ready: `docs/INTERVIEW_GUIDE.md` |
+| M6.3 | Demo video | Ravi | ➖ | Dropped by the team (2026-12-03) |
 | M6.4 | LLM ablation (`llm_once`, `runcheck+llm`) | Luvya | 👤 | `export ANTHROPIC_API_KEY=…; python -m eval.run_eval` |
 
 ## Change log
@@ -37,3 +37,4 @@ Last updated: 2026-12-03
 - 2026-12-03 — Built sandbox, tools, planner, classifier, repairs, checks, loop, report, CLI. First end-to-end run: `multi_fault` verified with 2 fixes in 5.6 s.
 - 2026-12-03 — Eval v1 (14 cases): 8/10 broken repos verified. Both misses traced to our pytest template (no `conftest.py`). Fixed the template, added `local_import` repair (`python -m pytest` / `PYTHONPATH=.`) and its own case, added clean controls for web and tests.
 - 2026-12-03 — Eval v2 (17 cases): runcheck 11/11 verified, 3/3 correct stops, 3/3 clean with no false fixes; plain baseline 0/11. 36/36 tests pass.
+- 2026-12-03 — Real repos: ran all 5 in-scope public Python repos of a classmate (geetxnshgoyal). v1 crashed on a UTF-16 requirements.txt and mis-read two READMEs. Fixed: UTF-16 reading, fence-agnostic README fallback, Django runserver, `VAR=value` command prefixes, namespace imports (`google.cloud.*`), new stops for author-machine paths, interactive prompts and GCP credentials. Final: 2 verified, 3 correct stops. Controlled eval re-run with final code: unchanged (11/11, 3/3, 3/3). 41/41 tests pass. Demo video dropped; interview guide added.

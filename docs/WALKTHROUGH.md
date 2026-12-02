@@ -89,3 +89,34 @@ python -m eval.run_eval
 The LLM systems were skipped (no `ANTHROPIC_API_KEY`). Per-case reports for every run are in `eval/results/reports/<system>/<case>/report.md`; the full log is `eval/eval_run.log`.
 
 **Next:** real classmate repos (`--repos`), LLM ablation once a key is set, user interviews, demo video. See the tracker.
+
+## Part 4 — Real repos (2026-12-03)
+
+Ran RunCheck on the five public repos of our teammate Geetansh (`geetxnshgoyal`) that fit the scope: `uidai`, `django-crm`, `cyber-incident`, `Instagram-CLI-python`, `spook`.
+
+```bash
+python -m eval.run_eval --cases clean_script --systems plain,runcheck --timeout 180 \
+  --out eval/results_real --repos https://github.com/geetxnshgoyal/uidai,https://github.com/geetxnshgoyal/django-crm,...
+```
+
+**v1** found three RunCheck bugs:
+
+| Repo | What went wrong | Fix |
+|---|---|---|
+| django-crm | `UnicodeDecodeError`: requirements.txt is UTF-16 (PowerShell `pip freeze >`) | `tools.read_text` detects UTF-16 BOMs; used everywhere files are read |
+| django-crm | README wrapped in ```` ```markdown ````, so no commands were found; `runserver` not seen as a server | Fall back to a line-by-line scan when fences yield no run command; `manage.py runserver` → web check on 0.0.0.0:8000; skip the interactive `createsuperuser` |
+| cyber-incident | `PYTHONPATH=. uvicorn …` dropped; the "prefer server" rule matched `uvicorn` inside a `pip install` line | `readme.head()` skips leading `VAR=value`; only run commands can be the server |
+| spook | Installed the unrelated `google` package for `from google.cloud import firestore` | Read the full import from the traceback; `google.cloud.X` → `google-cloud-X` |
+| uidai, Instagram | Stopped with a vague reason | New stops: `HARDCODED_PATH` (author's `/Users/…`), `NEEDS_INPUT` (`EOFError` on a prompt), GCP `DefaultCredentialsError` → secret |
+
+**Final:**
+
+| Repo | RunCheck |
+|---|---|
+| django-crm | VERIFIED: web check on :8000 |
+| cyber-incident | VERIFIED: web check on :8000 |
+| spook | STOPPED: installed `google-cloud-firestore`, then needs GCP credentials |
+| uidai | STOPPED: reads `/Users/geetanshgoyal/Downloads/…`, data not in repo |
+| Instagram-CLI-python | STOPPED: waits for keyboard login |
+
+The eval runner was overwriting `eval/results/` on every run, so it now takes `--out`. The controlled eval was re-run with the final code: still 11/11 verified, 3/3 correct stops, 3/3 clean. `pytest`: 41 passed.
