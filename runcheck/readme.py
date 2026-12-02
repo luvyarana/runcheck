@@ -8,8 +8,8 @@ SHELL_LANGS = {"", "bash", "sh", "shell", "console", "zsh", "terminal", "cmd", "
 KNOWN_HEADS = ("pip", "pip3", "python", "python3", "pytest", "flask", "uvicorn", "gunicorn",
                "streamlit", "cd", "export", "apt-get", "apt", "make")
 SKIP = re.compile(r"^(git clone|python3? -m venv|virtualenv|source |\. |conda |\.\\|venv\\|"
-                  r"deactivate|pip3? install --upgrade pip|pip3? install -U pip|set )")
-WEB_CMD = re.compile(r"\b(flask\s+run|uvicorn|gunicorn|streamlit\s+run)\b")
+                  r"deactivate|pip3? install --upgrade pip|pip3? install -U pip|set |python3? manage\.py createsuperuser)")
+WEB_CMD = re.compile(r"\b(flask\s+run|uvicorn|gunicorn|streamlit\s+run|manage\.py\s+runserver)\b")
 WEB_CODE = re.compile(r"\b(Flask\(|FastAPI\(|app\.run\(|uvicorn\.run\()")
 SUPPORTED_PY = ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13"]
 
@@ -41,11 +41,21 @@ def extract_commands(readme: str) -> list[str]:
     no_blocks = re.sub(r"```.*?```", lambda m: " " * len(m.group()), readme, flags=re.S)
     for m in re.finditer(r"`([^`\n]+)`", no_blocks):
         found.append((m.start(), m.group(1)))
+    cmds = _clean(line for _, line in sorted(found, key=lambda x: x[0]))
+    if not any(kind(c) in ("run", "test") for c in cmds):
+        # Broken or nested fences (e.g. a whole README wrapped in ```markdown): scan every line instead.
+        cmds = _clean(readme.splitlines())
+    return cmds
+
+
+def _clean(lines) -> list[str]:
     cmds = []
-    for _, line in sorted(found, key=lambda x: x[0]):
+    for line in lines:
         line = re.sub(r"^\s*(\$|>|#\s)\s*", "", line).split(" #")[0].strip()
         if not line or SKIP.match(line) or head(line) not in KNOWN_HEADS:
             continue
+        if line.split()[0] == "cd" and len(line.split()) != 2:
+            continue  # prose like "cd into the folder"
         line = re.sub(r"^pip3\b", "pip", line)
         if line not in cmds:
             cmds.append(line)
@@ -98,7 +108,7 @@ def web_port(cmd: str, code: str) -> int:
         return int(m.group(1))
     if "streamlit" in cmd:
         return 8501
-    return 8000 if re.search(r"uvicorn|gunicorn|FastAPI", cmd + code) else 5000
+    return 8000 if re.search(r"uvicorn|gunicorn|FastAPI|runserver", cmd + code) else 5000
 
 
 def server_cmd(cmd: str) -> str:
@@ -107,6 +117,8 @@ def server_cmd(cmd: str) -> str:
         return cmd + " --host 0.0.0.0"
     if "uvicorn" in cmd and "--host" not in cmd:
         return cmd + " --host 0.0.0.0"
+    if re.search(r"runserver\s*$", cmd):
+        return cmd + " 0.0.0.0:8000"
     return cmd
 
 
