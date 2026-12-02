@@ -1,0 +1,68 @@
+{
+  "src": "https://github.com/geetxnshgoyal/uidai",
+  "status": "STOPPED",
+  "reason": "failed at step 2 (HARDCODED_PATH)",
+  "seconds": 30.7,
+  "planner": "rules",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt",
+      "python analyze_aadhaar.py"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python generate_report.py",
+      "expect": null,
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from default)"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt",
+      "python analyze_aadhaar.py"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python generate_report.py",
+      "expect": null,
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from default)"
+    ]
+  },
+  "fixes": [],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": true,
+      "code": 0,
+      "output": "ts.txt (line 2)) (26.4)\nCollecting pillow>=9 (from matplotlib->-r requirements.txt (line 2))\n  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (9.1 kB)\nCollecting pyparsing>=3 (from matplotlib->-r requirements.txt (line 2))\n  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)\nCollecting tzdata (from python-dateutil>=2.9.0->pandas->-r requirements.txt (line 1))\n  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)\nDownloading pandas-3.1.2-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.8 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 11.8/11.8 MB 2.5 MB/s eta 0:00:00\nDownloading matplotlib-3.11.2-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (10.7 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 10.7/10.7 MB 4.2 MB/s eta 0:00:00\nDownloading contourpy-1.3.3-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (329 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 329.2/329.2 kB 4.5 MB/s eta 0:00:00\nDownloading cycler-0.12.1-py3-none-any.whl (8.3 kB)\nDownloading fonttools-4.69.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (6.9 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 6.9/6.9 MB 6.8 MB/s eta 0:00:00\nDownloading kiwisolver-1.5.1-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (1.2 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.2/1.2 MB 5.6 MB/s eta 0:00:00\nDownloading numpy-2.4.6-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (16.0 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 16.0/16.0 MB 7.7 MB/s eta 0:00:00\nDownloading pillow-13.0.0-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (6.5 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 6.5/6.5 MB 9.3 MB/s eta 0:00:00\nDownloading pyparsing-3.3.3-py3-none-any.whl (126 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 126.4/126.4 kB 12.0 MB/s eta 0:00:00\nDownloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 92.9/92.9 kB 4.3 MB/s eta 0:00:00\nDownloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 348.2/348.2 kB 8.6 MB/s eta 0:00:00\nBuilding wheels for collected packages: fpdf\n  Building wheel for fpdf (setup.py): started\n  Building wheel for fpdf (setup.py): finished with status 'done'\n  Created wheel for fpdf: filename=fpdf-1.7.2-py2.py3-none-any.whl size=40760 sha256=a9b46112045309ee332fb74eded293750e47fc127d2351b8515296c12b7f3967\n  Stored in directory: /root/.cache/pip/wheels/65/4f/66/bbda9866da446a72e206d6484cd97381cbc7859a7068541c36\nSuccessfully built fpdf\nInstalling collected packages: fpdf, tzdata, pyparsing, pillow, numpy, kiwisolver, fonttools, cycler, python-dateutil, contourpy, pandas, matplotlib\nSuccessfully installed contourpy-1.3.3 cycler-0.12.1 fonttools-4.69.1 fpdf-1.7.2 kiwisolver-1.5.1 matplotlib-3.11.2 numpy-2.4.6 pandas-3.1.2 pillow-13.0.0 pyparsing-3.3.3 python-dateutil-4.0.0 tzdata-2026.6\n",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "target": "step 2",
+      "cmd": "python analyze_aadhaar.py",
+      "ok": false,
+      "code": 1,
+      "output": "Loading datasets...\nTraceback (most recent call last):\n  File \"/work/analyze_aadhaar.py\", line 33, in <module>\n    bio_df = load_all_csvs(bio_dir)\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/analyze_aadhaar.py\", line 17, in load_all_csvs\n    all_files = [f for f in os.listdir(directory) if f.endswith('.csv')]\n                            ^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric'\n",
+      "diagnosis": {
+        "kind": "HARDCODED_PATH",
+        "detail": "/Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric",
+        "evidence": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric'"
+      },
+      "fix": null
+    }
+  ]
+}

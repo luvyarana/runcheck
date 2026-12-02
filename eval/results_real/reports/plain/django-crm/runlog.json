@@ -1,0 +1,74 @@
+{
+  "src": "https://github.com/geetxnshgoyal/django-crm",
+  "status": "VERIFIED",
+  "reason": "web check passed",
+  "seconds": 7.5,
+  "planner": "rules",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt",
+      "python manage.py migrate"
+    ],
+    "check": {
+      "type": "web",
+      "cmd": "python manage.py runserver 0.0.0.0:8000",
+      "expect": null,
+      "port": 8000,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from default)"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt",
+      "python manage.py migrate"
+    ],
+    "check": {
+      "type": "web",
+      "cmd": "python manage.py runserver 0.0.0.0:8000",
+      "expect": null,
+      "port": 8000,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from default)"
+    ]
+  },
+  "fixes": [],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": true,
+      "code": 0,
+      "output": "Collecting asgiref==3.9.0 (from -r requirements.txt (line 1))\n  Downloading asgiref-3.9.0-py3-none-any.whl.metadata (9.3 kB)\nCollecting Django==5.2.4 (from -r requirements.txt (line 2))\n  Downloading django-5.2.4-py3-none-any.whl.metadata (4.1 kB)\nCollecting sqlparse==0.5.3 (from -r requirements.txt (line 3))\n  Downloading sqlparse-0.5.3-py3-none-any.whl.metadata (3.9 kB)\nCollecting tzdata==2025.2 (from -r requirements.txt (line 4))\n  Downloading tzdata-2025.2-py2.py3-none-any.whl.metadata (1.4 kB)\nDownloading asgiref-3.9.0-py3-none-any.whl (23 kB)\nDownloading django-5.2.4-py3-none-any.whl (8.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 8.3/8.3 MB 5.9 MB/s eta 0:00:00\nDownloading sqlparse-0.5.3-py3-none-any.whl (44 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 44.4/44.4 kB 4.1 MB/s eta 0:00:00\nDownloading tzdata-2025.2-py2.py3-none-any.whl (347 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 347.8/347.8 kB 11.0 MB/s eta 0:00:00\nInstalling collected packages: tzdata, sqlparse, asgiref, Django\nSuccessfully installed Django-5.2.4 asgiref-3.9.0 sqlparse-0.5.3 tzdata-2025.2\n",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "target": "step 2",
+      "cmd": "python manage.py migrate",
+      "ok": true,
+      "code": 0,
+      "output": "Operations to perform:\n  Apply all migrations: admin, auth, contenttypes, dcrm, sessions\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying auth.0001_initial... OK\n  Applying admin.0001_initial... OK\n  Applying admin.0002_logentry_remove_auto_add... OK\n  Applying admin.0003_logentry_add_action_flag_choices... OK\n  Applying contenttypes.0002_remove_content_type_name... OK\n  Applying auth.0002_alter_permission_name_max_length... OK\n  Applying auth.0003_alter_user_email_max_length... OK\n  Applying auth.0004_alter_user_username_opts... OK\n  Applying auth.0005_alter_user_last_login_null... OK\n  Applying auth.0006_require_contenttypes_0002... OK\n  Applying auth.0007_alter_validators_add_error_messages... OK\n  Applying auth.0008_alter_user_username_max_length... OK\n  Applying auth.0009_alter_user_last_name_max_length... OK\n  Applying auth.0010_alter_group_name_max_length... OK\n  Applying auth.0011_update_proxy_permissions... OK\n  Applying auth.0012_alter_user_first_name_max_length... OK\n  Applying dcrm.0001_initial... OK\n  Applying sessions.0001_initial... OK\n",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "target": "check",
+      "cmd": "python manage.py runserver 0.0.0.0:8000",
+      "ok": true,
+      "code": 0,
+      "output": "Watching for file changes with StatReloader\nPerforming system checks...\n\nSystem check identified no issues (0 silenced).\nDecember 03, 2026 - 04:49:50\nDjango version 5.2.4, using settings 'varlyq.settings'\nStarting development server at http://0.0.0.0:8000/\nQuit the server with CONTROL-C.\n\nWARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.\nFor more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/\n[03/Dec/2026 04:49:51] \"GET / HTTP/1.1\" 200 2963\n\n[health] GET :8000/ -> HTTP 200",
+      "diagnosis": null,
+      "fix": null
+    }
+  ]
+}
