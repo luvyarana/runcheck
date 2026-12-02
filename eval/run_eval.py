@@ -47,13 +47,14 @@ def main():
     ap.add_argument("--repos", help="comma-separated real repo URLs (expected outcome unknown; reported separately)")
     ap.add_argument("--systems", default=",".join(SYSTEMS))
     ap.add_argument("--timeout", type=int, default=60)
+    ap.add_argument("--out", default=os.path.join(HERE, "results"), help="results folder")
     a = ap.parse_args()
 
     paths = build()
     names = a.cases.split(",") if a.cases else list(CASES)
     systems = [s for s in a.systems.split(",") if llm.available() or "llm" not in s]
     skipped = [s for s in a.systems.split(",") if s not in systems]
-    out_dir = os.path.join(HERE, "results")
+    out_dir = a.out
     shutil.rmtree(os.path.join(out_dir, "reports"), ignore_errors=True)
     rows = []
     jobs = [(n, paths[n], CASES[n][2], CASES[n][3]) for n in names]
