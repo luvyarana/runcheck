@@ -180,5 +180,5 @@ The course brief asks for one `TeamName.zip` with a demo video, the source code 
 
 - **Report:** `docs/REPORT.md` / `docs/REPORT.pdf` (3 pages) follows the brief's headings: problem statement, architecture diagram (`docs/architecture.svg`), guardrails and failure handling, test set coverage, evaluation metrics, results, team contributions. The earlier 5-page report is kept as `docs/TECHNICAL_REPORT.md`.
 - **Demo video:** start a screen recording (macOS: Cmd+Shift+5), then run `./demo.sh`. It shows a repair, a web check, an honest stop, a real GitHub repo, the evaluation table and the tests in about one minute; talk over it.
-- **ZIP:** `./make_submission.sh TeamName path/to/video.mov` packs every committed file plus the video.
+- **ZIP:** `./make_submission.sh TeamName` packs every committed file, including the demo video in `docs/`. The course form allows 10 MB; the ZIP is about 3.5 MB.
 
