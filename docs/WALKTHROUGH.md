@@ -172,4 +172,4 @@ After the fixes the evaluation was re-run: controlled results unchanged (runchec
 
 - **History cleaned.** The author's home path appeared 4,284 times in old `eval/` reports. Every commit was rewritten to use repo-relative paths and force-pushed. Commit messages and final files are unchanged. Anyone with an old clone must re-clone.
 - **Report fits the limit.** The proposal asks for 3-5 pages; the report printed on six. Merged the duplicate real-repo tables and shortened long paragraphs; it now prints on five. `docs/REPORT.pdf` is the copy to submit.
-- **Left:** user interviews (Ravi, `docs/INTERVIEW_GUIDE.md`). When they are done, add a short "User feedback" paragraph to the report (§3) and re-check that it still fits on five pages.
+- **Interviews dropped** by the team; the guide was removed. Nothing is left to do.

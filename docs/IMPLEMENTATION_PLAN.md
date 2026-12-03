@@ -93,7 +93,7 @@ flowchart LR
 | M3 | Repairs + success checks + loop + report | Vikas, Luvya | One broken repo goes broken → verified end to end |
 | M4 | Fault injector, 12 cases, both baselines | Ravi | `python -m eval.run_eval` writes results |
 | M5 | Eval run, results, report, ethics | Ravi | `docs/REPORT.md` with real numbers |
-| M6 | Human-only items: real classmate repos, user interviews, demo video | Ravi | See tracker |
+| M6 | Human-only items: real classmate repos, demo video (dropped) | Ravi | See tracker |
 
 ---
 
