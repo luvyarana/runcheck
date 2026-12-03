@@ -58,7 +58,7 @@ flowchart LR
 | `runcheck/sandbox.py` | Geetansh | Starts a hardened container (`--cap-drop ALL`, `no-new-privileges`, `--cpus 1`, `--memory 1g`, `--pids-limit 256`, no volume mounts), copies the repo in with `docker cp`, runs commands under `timeout -s KILL`, denylist check before every command |
 | `runcheck/tools.py` | Geetansh / Vikas | `clone_repo`, `list_files`, `read_file`, `pypi_info`, import→package map |
 | `runcheck/readme.py` | Luvya | Rule-based planner: setup steps from README code blocks, Python version, repo type, success check |
-| `runcheck/llm.py` | Luvya | Optional Claude planner and fallback classifier. README wrapped as untrusted data. Off when no API key |
+| `runcheck/llm.py` | Luvya | Optional LLM planner and fallback classifier (Claude or Gemini). README wrapped as untrusted data; plan held to the README. Off when no API key |
 | `runcheck/diagnose.py` | Luvya | Error text + exit code → one of the decision-branch kinds |
 | `runcheck/repair.py` | Vikas | Kind → concrete fix (install, relax pin, rename path, switch Python image) or stop |
 | `runcheck/checks.py` | Vikas | The three success checks |
@@ -78,6 +78,8 @@ flowchart LR
 | Network stays on (pip needs PyPI) | A PyPI-only egress proxy is the upgrade path; noted as a limitation. [DECISION] |
 | "Same error twice" = the error came back and no untried fix is left | A different fix for the same error is still worth one try; repeating one is not. [DECISION] |
 | Default model `claude-opus-5-5`, override with `RUNCHECK_MODEL` | Current default model. [DECISION] |
+| Gemini as a second provider (added 2026-12-03) | Free tier for students; newest stable flash model first, fall back on overload. [DECISION] |
+| The LLM plan must come from the README (added 2026-12-03) | The eval caught the model weakening the success check and inventing steps. [VERIFIED] |
 
 ---
 
@@ -114,7 +116,7 @@ flowchart LR
 | needs_gpu | requires CUDA | stop |
 | hang | run command never exits | stop at timeout |
 
-**Baselines** [PROPOSAL]: (1) plain script — run README commands in order once, same success check; (2) single-shot LLM guide — one Claude call writes the setup commands, run once, same check (needs an API key; reported as skipped otherwise).
+**Baselines** [PROPOSAL]: (1) plain script — run README commands in order once, same success check; (2) single-shot LLM guide — one LLM call writes the setup commands, run once, same check (needs an API key; reported as skipped otherwise).
 
 **Metrics**: verified-running rate on the 9 fixable cases; correct-stop rate on the 3 unfixable cases (stopped with the right reason, within budget); manual steps avoided = fixes the agent applied that ended verified.
 

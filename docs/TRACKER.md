@@ -13,7 +13,7 @@ Last updated: 2026-12-03
 | M1.4 | Sandbox tests on a live container | Geetansh | ✅ | `tests/test_docker.py::test_sandbox_limits` (caps 0, no mounts, 1 GiB cap, timeout kill, sudo denied) |
 | M2.1 | README planner (steps, Python version, check) | Luvya | ✅ | `runcheck/readme.py`, 3 unit tests |
 | M2.2 | Error classifier (all decision branches) | Luvya | ✅ | `runcheck/diagnose.py`, 10 unit tests |
-| M2.3 | Optional LLM planner / classifier | Luvya | 🟡 | `runcheck/llm.py` written; **not run live (no API key)** |
+| M2.3 | Optional LLM planner / classifier | Luvya | ✅ | `runcheck/llm.py`: Claude or Gemini; plan held to the README; run live with Gemini |
 | M3.1 | Repairs: install, import map, relax pin, closest file, switch image, import path | Vikas | ✅ | `runcheck/repair.py`, 6 unit tests |
 | M3.2 | PyPI lookup | Vikas | ✅ | `tools.pypi_info` |
 | M3.3 | Three success checks | Vikas | ✅ | `runcheck/checks.py`; all three verified in eval |
@@ -22,14 +22,14 @@ Last updated: 2026-12-03
 | M3.6 | CLI with live step log | Vikas | ✅ | `runcheck` command |
 | M4.1 | Fault injector + 17 cases | Ravi | ✅ | `eval/fault_injector.py` (11 fixable, 3 unfixable, 3 clean) |
 | M4.2 | Baseline 1: plain script | Ravi | ✅ | `repair_enabled=False` |
-| M4.3 | Baseline 2: single-shot LLM | Ravi | 🟡 | Code ready (`llm_once`); **needs ANTHROPIC_API_KEY to run** |
-| M5.1 | Eval run + results | Ravi | ✅ | `eval/results/results.md`: 11/11 vs 0/11, 3/3 stops |
+| M4.3 | Baseline 2: single-shot LLM | Ravi | ✅ | `llm_once` with Gemini: 1/11 broken repos |
+| M5.1 | Eval run + results | Ravi | ✅ | `eval/results/results.md`: runcheck 11/11, runcheck+llm 11/11, llm_once 1/11, plain 0/11 |
 | M5.2 | Report, ethics, limitations | Ravi | ✅ | `docs/REPORT.md` |
 | M5.3 | Architecture diagram, README | Luvya / Vikas | ✅ | `README.md`, `docs/IMPLEMENTATION_PLAN.md` §2 |
 | M6.1 | 5 real classmate repos | Ravi | ✅ | `eval/results_real/`: 2 verified, 3 correct stops; 3 RunCheck bugs found and fixed |
 | M6.2 | User interviews | Ravi | 👤 | Guide ready: `docs/INTERVIEW_GUIDE.md` |
 | M6.3 | Demo video | Ravi | ➖ | Dropped by the team (2026-12-03) |
-| M6.4 | LLM ablation (`llm_once`, `runcheck+llm`) | Luvya | 👤 | `export ANTHROPIC_API_KEY=…; python -m eval.run_eval` |
+| M6.4 | LLM ablation (`llm_once`, `runcheck+llm`) | Luvya | ✅ | Gemini (`gemini-3.5-flash-lite`); 3 LLM failure modes found and fixed (REPORT §3.5) |
 
 ## Change log
 
@@ -38,3 +38,4 @@ Last updated: 2026-12-03
 - 2026-12-03 — Eval v1 (14 cases): 8/10 broken repos verified. Both misses traced to our pytest template (no `conftest.py`). Fixed the template, added `local_import` repair (`python -m pytest` / `PYTHONPATH=.`) and its own case, added clean controls for web and tests.
 - 2026-12-03 — Eval v2 (17 cases): runcheck 11/11 verified, 3/3 correct stops, 3/3 clean with no false fixes; plain baseline 0/11. 36/36 tests pass.
 - 2026-12-03 — Real repos: ran all 5 in-scope public Python repos of a classmate (geetxnshgoyal). v1 crashed on a UTF-16 requirements.txt and mis-read two READMEs. Fixed: UTF-16 reading, fence-agnostic README fallback, Django runserver, `VAR=value` command prefixes, namespace imports (`google.cloud.*`), new stops for author-machine paths, interactive prompts and GCP credentials. Final: 2 verified, 3 correct stops. Controlled eval re-run with final code: unchanged (11/11, 3/3, 3/3). 41/41 tests pass. Demo video dropped; interview guide added.
+- 2026-12-03 — LLM round: added Gemini provider (Google AI Studio key). Fixed a closed-client bug and added a model fallback chain (newer flash models were overloaded; calls answered by gemini-3.5-flash-lite). The LLM runs exposed three failure modes, each fixed with a test: the model weakened the success check (2 false VERIFIED on real repos), invented a `pip install -e .` step, and ran the server as a setup step. Rule: the LLM plan must come from the README. Final: runcheck+llm 11/11, 3/3, 3/3 (same as rules); llm_once 1/11; real repos identical across RunCheck modes, no false successes. 48/48 tests pass.

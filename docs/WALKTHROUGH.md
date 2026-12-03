@@ -120,3 +120,33 @@ python -m eval.run_eval --cases clean_script --systems plain,runcheck --timeout 
 | Instagram-CLI-python | STOPPED: waits for keyboard login |
 
 The eval runner was overwriting `eval/results/` on every run, so it now takes `--out`. The controlled eval was re-run with the final code: still 11/11 verified, 3/3 correct stops, 3/3 clean. `pytest`: 41 passed.
+
+## Part 5 — LLM systems with Gemini (2026-12-03)
+
+The team had no Anthropic key, so RunCheck gained a second provider: Gemini via a Google AI Studio key (`GEMINI_API_KEY`, `google-genai` SDK).
+
+**Getting a live call to work:**
+
+| Problem | Fix |
+|---|---|
+| `Cannot send a request, as the client has been closed` | A temporary SDK client was garbage-collected mid-request; now one cached client per process |
+| `gemini-3.8-flash` / `3.7` → 503 high demand; `3.6` / `3.5` → 504 timeout; `2.5-flash` → 404 retired | Try stable flash models newest first, then flash-lite; move on after overload or timeout; SDK retries off, 60 s cap |
+
+Every LLM call in the evaluation was answered by `gemini-3.5-flash-lite`.
+
+**What the LLM runs found** (each made RunCheck worse with the LLM than without it):
+
+1. The model weakened the success check: `python -c "import main"` for Instagram-CLI-python, and `import app; print('OK')` with an invented expected `OK` for spook. Result: **two false VERIFIED**. Fix: the check and expected output must be README commands; `python -c` never counts.
+2. The model invented `pip install -e .` for cyber-incident, which hit the repo's broken `pyproject.toml` build backend. Fix: LLM steps must appear in the README (except installing a requirements file that exists).
+3. The model listed `python app.py` as a setup step and as the check, so the step never exited (runcheck+llm dropped to 9/11). Fix: steps that repeat the check or start a server are removed.
+
+**Final** (`python -m eval.run_eval` and the real-repo run, all four systems):
+
+| System | Broken verified | Unfixable stopped correctly | Clean, no false fixes |
+|---|---|---|---|
+| plain | 0/11 | 3/3 | 3/3 |
+| llm_once (Gemini) | 1/11 | 3/3 | 3/3 |
+| runcheck | 11/11 | 3/3 | 3/3 |
+| runcheck+llm (Gemini) | 11/11 | 3/3 | 3/3 |
+
+Real repos: both RunCheck modes give identical results (2 verified, 3 correct stops) and no system claims a false success. `pytest`: 48 passed.
