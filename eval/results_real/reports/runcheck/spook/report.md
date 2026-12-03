@@ -2,7 +2,7 @@
 
 **Repo:** `https://github.com/geetxnshgoyal/spook`
 **Result:** **STOPPED** - requires a secret (DefaultCredentialsError); not attempted - RunCheck never asks for or stores keys
-**Planner:** rules · **Commands run:** 3 · **Fixes:** 1 · **Time:** 23.4s
+**Planner:** rules · **Commands run:** 3 · **Fixes:** 1 · **Time:** 14.2s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

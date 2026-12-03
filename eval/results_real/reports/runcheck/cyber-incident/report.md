@@ -2,7 +2,7 @@
 
 **Repo:** `https://github.com/geetxnshgoyal/cyber-incident`
 **Result:** **VERIFIED** - web check passed
-**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 57.7s
+**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 32.9s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

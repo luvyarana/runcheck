@@ -1,0 +1,54 @@
+{
+  "src": "https://github.com/geetxnshgoyal/spook",
+  "status": "STOPPED",
+  "reason": "failed at check (MISSING_MODULE)",
+  "seconds": 2.5,
+  "planner": "rules",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [],
+    "check": {
+      "type": "script",
+      "cmd": "python seed_firestore.py",
+      "expect": null,
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from README)",
+      "README has no run or test command; inferred from the file tree"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [],
+    "check": {
+      "type": "script",
+      "cmd": "python seed_firestore.py",
+      "expect": null,
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from README)",
+      "README has no run or test command; inferred from the file tree"
+    ]
+  },
+  "fixes": [],
+  "events": [
+    {
+      "n": 1,
+      "target": "check",
+      "cmd": "python seed_firestore.py",
+      "ok": false,
+      "code": 1,
+      "output": "Traceback (most recent call last):\n  File \"/work/seed_firestore.py\", line 10, in <module>\n    from google.cloud import firestore\nModuleNotFoundError: No module named 'google'\n",
+      "diagnosis": {
+        "kind": "MISSING_MODULE",
+        "detail": "google.cloud.firestore",
+        "evidence": "ModuleNotFoundError: No module named 'google'"
+      },
+      "fix": null
+    }
+  ]
+}

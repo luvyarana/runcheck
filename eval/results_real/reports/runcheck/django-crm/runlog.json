@@ -2,7 +2,7 @@
   "src": "https://github.com/geetxnshgoyal/django-crm",
   "status": "VERIFIED",
   "reason": "web check passed",
-  "seconds": 7.7,
+  "seconds": 5.7,
   "planner": "rules",
   "original_plan": {
     "python": "3.11",
@@ -46,7 +46,7 @@
       "cmd": "pip install -r requirements.txt",
       "ok": true,
       "code": 0,
-      "output": "Collecting asgiref==3.9.0 (from -r requirements.txt (line 1))\n  Downloading asgiref-3.9.0-py3-none-any.whl.metadata (9.3 kB)\nCollecting Django==5.2.4 (from -r requirements.txt (line 2))\n  Downloading django-5.2.4-py3-none-any.whl.metadata (4.1 kB)\nCollecting sqlparse==0.5.3 (from -r requirements.txt (line 3))\n  Downloading sqlparse-0.5.3-py3-none-any.whl.metadata (3.9 kB)\nCollecting tzdata==2025.2 (from -r requirements.txt (line 4))\n  Downloading tzdata-2025.2-py2.py3-none-any.whl.metadata (1.4 kB)\nDownloading asgiref-3.9.0-py3-none-any.whl (23 kB)\nDownloading django-5.2.4-py3-none-any.whl (8.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 8.3/8.3 MB 4.8 MB/s eta 0:00:00\nDownloading sqlparse-0.5.3-py3-none-any.whl (44 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 44.4/44.4 kB 8.2 MB/s eta 0:00:00\nDownloading tzdata-2025.2-py2.py3-none-any.whl (347 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 347.8/347.8 kB 3.3 MB/s eta 0:00:00\nInstalling collected packages: tzdata, sqlparse, asgiref, Django\nSuccessfully installed Django-5.2.4 asgiref-3.9.0 sqlparse-0.5.3 tzdata-2025.2\n",
+      "output": "Collecting asgiref==3.9.0 (from -r requirements.txt (line 1))\n  Downloading asgiref-3.9.0-py3-none-any.whl.metadata (9.3 kB)\nCollecting Django==5.2.4 (from -r requirements.txt (line 2))\n  Downloading django-5.2.4-py3-none-any.whl.metadata (4.1 kB)\nCollecting sqlparse==0.5.3 (from -r requirements.txt (line 3))\n  Downloading sqlparse-0.5.3-py3-none-any.whl.metadata (3.9 kB)\nCollecting tzdata==2025.2 (from -r requirements.txt (line 4))\n  Downloading tzdata-2025.2-py2.py3-none-any.whl.metadata (1.4 kB)\nDownloading asgiref-3.9.0-py3-none-any.whl (23 kB)\nDownloading django-5.2.4-py3-none-any.whl (8.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 8.3/8.3 MB 11.4 MB/s eta 0:00:00\nDownloading sqlparse-0.5.3-py3-none-any.whl (44 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 44.4/44.4 kB 6.0 MB/s eta 0:00:00\nDownloading tzdata-2025.2-py2.py3-none-any.whl (347 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 347.8/347.8 kB 10.7 MB/s eta 0:00:00\nInstalling collected packages: tzdata, sqlparse, asgiref, Django\nSuccessfully installed Django-5.2.4 asgiref-3.9.0 sqlparse-0.5.3 tzdata-2025.2\n",
       "diagnosis": null,
       "fix": null
     },
@@ -66,7 +66,7 @@
       "cmd": "python manage.py runserver 0.0.0.0:8000",
       "ok": true,
       "code": 0,
-      "output": "Watching for file changes with StatReloader\nPerforming system checks...\n\nSystem check identified no issues (0 silenced).\nDecember 03, 2026 - 04:49:58\nDjango version 5.2.4, using settings 'varlyq.settings'\nStarting development server at http://0.0.0.0:8000/\nQuit the server with CONTROL-C.\n\nWARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.\nFor more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/\n[03/Dec/2026 04:49:59] \"GET / HTTP/1.1\" 200 2963\n\n[health] GET :8000/ -> HTTP 200",
+      "output": "Watching for file changes with StatReloader\nPerforming system checks...\n\nSystem check identified no issues (0 silenced).\nDecember 03, 2026 - 06:57:26\nDjango version 5.2.4, using settings 'varlyq.settings'\nStarting development server at http://0.0.0.0:8000/\nQuit the server with CONTROL-C.\n\nWARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.\nFor more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/\n[03/Dec/2026 06:57:27] \"GET / HTTP/1.1\" 200 2963\n\n[health] GET :8000/ -> HTTP 200",
       "diagnosis": null,
       "fix": null
     }

@@ -9,8 +9,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.9,
+      "seconds": 1.5,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "llm_once",
+      "case": "clean_script",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "script check passed",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 248.1,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -22,8 +35,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 1.9,
+      "seconds": 1.8,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "clean_script",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "script check passed",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 2.2,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -35,8 +61,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 30.7,
+      "seconds": 29.0,
       "planner": "rules",
+      "stop_kind": "HARDCODED_PATH"
+    },
+    {
+      "system": "llm_once",
+      "case": "uidai",
+      "expected": "unknown",
+      "status": "STOPPED",
+      "reason": "failed at step 2 (HARDCODED_PATH)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 26.8,
+      "planner": "llm",
       "stop_kind": "HARDCODED_PATH"
     },
     {
@@ -48,8 +87,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 26.8,
+      "seconds": 21.7,
       "planner": "rules",
+      "stop_kind": "HARDCODED_PATH"
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "uidai",
+      "expected": "unknown",
+      "status": "STOPPED",
+      "reason": "code reads /Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric, a path on the author's machine; that data is not in the repo",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 25.9,
+      "planner": "llm",
       "stop_kind": "HARDCODED_PATH"
     },
     {
@@ -61,8 +113,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 3,
-      "seconds": 7.5,
+      "seconds": 7.3,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "llm_once",
+      "case": "django-crm",
+      "expected": "unknown",
+      "status": "VERIFIED",
+      "reason": "web check passed",
+      "correct": false,
+      "fixes": 0,
+      "commands": 3,
+      "seconds": 7.7,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -74,8 +139,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 3,
-      "seconds": 7.7,
+      "seconds": 5.7,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "django-crm",
+      "expected": "unknown",
+      "status": "VERIFIED",
+      "reason": "web check passed",
+      "correct": false,
+      "fixes": 0,
+      "commands": 3,
+      "seconds": 7.2,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -87,8 +165,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 65.6,
+      "seconds": 38.4,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "llm_once",
+      "case": "cyber-incident",
+      "expected": "unknown",
+      "status": "VERIFIED",
+      "reason": "web check passed",
+      "correct": false,
+      "fixes": 0,
+      "commands": 4,
+      "seconds": 35.4,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -100,8 +191,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 57.7,
+      "seconds": 32.9,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "cyber-incident",
+      "expected": "unknown",
+      "status": "VERIFIED",
+      "reason": "web check passed",
+      "correct": false,
+      "fixes": 0,
+      "commands": 3,
+      "seconds": 35.5,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -113,8 +217,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 28.3,
+      "seconds": 23.4,
       "planner": "rules",
+      "stop_kind": "NEEDS_INPUT"
+    },
+    {
+      "system": "llm_once",
+      "case": "Instagram-CLI-python",
+      "expected": "unknown",
+      "status": "STOPPED",
+      "reason": "failed at check (NEEDS_INPUT)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 23.4,
+      "planner": "llm",
       "stop_kind": "NEEDS_INPUT"
     },
     {
@@ -126,8 +243,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 21.4,
+      "seconds": 20.8,
       "planner": "rules",
+      "stop_kind": "NEEDS_INPUT"
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "Instagram-CLI-python",
+      "expected": "unknown",
+      "status": "STOPPED",
+      "reason": "the program waits for keyboard input (a login or prompt); RunCheck does not type for you",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 28.3,
+      "planner": "llm",
       "stop_kind": "NEEDS_INPUT"
     },
     {
@@ -139,7 +269,20 @@
       "correct": false,
       "fixes": 0,
       "commands": 1,
-      "seconds": 1.7,
+      "seconds": 1.4,
+      "planner": "rules",
+      "stop_kind": "MISSING_MODULE"
+    },
+    {
+      "system": "llm_once",
+      "case": "spook",
+      "expected": "unknown",
+      "status": "STOPPED",
+      "reason": "failed at check (MISSING_MODULE)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 1,
+      "seconds": 2.5,
       "planner": "rules",
       "stop_kind": "MISSING_MODULE"
     },
@@ -152,7 +295,20 @@
       "correct": false,
       "fixes": 0,
       "commands": 3,
-      "seconds": 23.4,
+      "seconds": 14.2,
+      "planner": "rules",
+      "stop_kind": "NEEDS_SECRET"
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "spook",
+      "expected": "unknown",
+      "status": "STOPPED",
+      "reason": "requires a secret (DefaultCredentialsError); not attempted - RunCheck never asks for or stores keys",
+      "correct": false,
+      "fixes": 0,
+      "commands": 3,
+      "seconds": 13.7,
       "planner": "rules",
       "stop_kind": "NEEDS_SECRET"
     }

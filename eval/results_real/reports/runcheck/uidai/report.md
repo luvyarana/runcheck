@@ -2,7 +2,7 @@
 
 **Repo:** `https://github.com/geetxnshgoyal/uidai`
 **Result:** **STOPPED** - code reads /Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric, a path on the author's machine; that data is not in the repo
-**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 26.8s
+**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 21.7s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.
