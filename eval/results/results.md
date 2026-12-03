@@ -3,9 +3,9 @@
 | System | Broken repos verified-running | Unfixable repos stopped correctly | Clean controls verified, no false fixes | Manual steps avoided (fixes in verified runs) | Mean time |
 |---|---|---|---|---|---|
 | plain | 0/11 (0%) | 3/3 (100%) | 3/3 (100%) | 0 total, 0.0 per repo | 5.0s |
-| llm_once | 1/11 (9%) | 3/3 (100%) | 3/3 (100%) | 0 total, 0.0 per repo | 21.0s |
-| runcheck | 11/11 (100%) | 3/3 (100%) | 3/3 (100%) | 12 total, 1.1 per repo | 5.7s |
-| runcheck+llm | 11/11 (100%) | 3/3 (100%) | 3/3 (100%) | 11 total, 1.0 per repo | 9.5s |
+| llm_once | 1/11 (9%) | 3/3 (100%) | 3/3 (100%) | 0 total, 0.0 per repo | 14.9s |
+| runcheck | 11/11 (100%) | 3/3 (100%) | 3/3 (100%) | 12 total, 1.1 per repo | 5.8s |
+| runcheck+llm | 11/11 (100%) | 3/3 (100%) | 3/3 (100%) | 11 total, 1.0 per repo | 15.9s |
 
 ## Per case
 

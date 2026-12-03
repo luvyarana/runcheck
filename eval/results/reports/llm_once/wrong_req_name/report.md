@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/wrong_req_name`
 **Result:** **STOPPED** - failed at step 1 (MISSING_FILE)
-**Planner:** llm · **Commands run:** 1 · **Fixes:** 0 · **Time:** 1.4s
+**Planner:** llm · **Commands run:** 1 · **Fixes:** 0 · **Time:** 1.6s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/needs_secret`
 **Result:** **STOPPED** - requires a secret (OPENAI_API_KEY); not attempted - RunCheck never asks for or stores keys
-**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 1.5s
+**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 1.4s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/hang`
 **Result:** **STOPPED** - failed at check (HANG)
-**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 62.5s
+**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 62.8s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

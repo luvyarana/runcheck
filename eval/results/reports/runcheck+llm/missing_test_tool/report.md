@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/missing_test_tool`
 **Result:** **VERIFIED** - tests check passed
-**Planner:** llm · **Commands run:** 4 · **Fixes:** 1 · **Time:** 3.1s
+**Planner:** llm · **Commands run:** 4 · **Fixes:** 1 · **Time:** 4.0s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

@@ -2,10 +2,10 @@
   "src": "eval/cases/missing_test_tool",
   "status": "STOPPED",
   "reason": "failed at check (MISSING_COMMAND)",
-  "seconds": 1.6,
+  "seconds": 1.9,
   "planner": "llm",
   "original_plan": {
-    "python": "3.10",
+    "python": "3.11",
     "steps": [
       "pip install -r requirements.txt"
     ],
@@ -17,12 +17,12 @@
       "path": "/"
     },
     "notes": [
-      "Python 3.10 (from LLM planner)",
+      "Python 3.11 (from LLM planner)",
       "plan by gemini-3.5-flash-lite"
     ]
   },
   "final_plan": {
-    "python": "3.10",
+    "python": "3.11",
     "steps": [
       "pip install -r requirements.txt"
     ],
@@ -34,7 +34,7 @@
       "path": "/"
     },
     "notes": [
-      "Python 3.10 (from LLM planner)",
+      "Python 3.11 (from LLM planner)",
       "plan by gemini-3.5-flash-lite"
     ]
   },

@@ -2,7 +2,7 @@
   "src": "eval/cases/wrong_req_name",
   "status": "STOPPED",
   "reason": "failed at step 1 (MISSING_FILE)",
-  "seconds": 1.4,
+  "seconds": 1.6,
   "planner": "llm",
   "original_plan": {
     "python": "3.11",

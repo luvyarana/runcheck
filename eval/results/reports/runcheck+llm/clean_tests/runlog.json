@@ -2,7 +2,7 @@
   "src": "eval/cases/clean_tests",
   "status": "VERIFIED",
   "reason": "tests check passed",
-  "seconds": 30.6,
+  "seconds": 3.2,
   "planner": "llm",
   "original_plan": {
     "python": "3.10",
@@ -18,7 +18,7 @@
     },
     "notes": [
       "Python 3.10 (from LLM planner)",
-      "plan by gemini-3.5-flash"
+      "plan by gemini-3.5-flash-lite"
     ]
   },
   "final_plan": {
@@ -35,7 +35,7 @@
     },
     "notes": [
       "Python 3.10 (from LLM planner)",
-      "plan by gemini-3.5-flash"
+      "plan by gemini-3.5-flash-lite"
     ]
   },
   "fixes": [],
@@ -46,7 +46,7 @@
       "cmd": "pip install -r requirements.txt",
       "ok": true,
       "code": 0,
-      "output": "Collecting pytest==8.3.3\n  Downloading pytest-8.3.3-py3-none-any.whl (342 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 342.3/342.3 kB 5.7 MB/s eta 0:00:00\nCollecting iniconfig\n  Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)\nCollecting tomli>=1\n  Downloading tomli-2.5.0-py3-none-any.whl (14 kB)\nCollecting exceptiongroup>=1.0.0rc8\n  Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)\nRequirement already satisfied: packaging in /usr/local/lib/python3.10/site-packages (from pytest==8.3.3->-r requirements.txt (line 1)) (26.3)\nCollecting pluggy<2,>=1.5\n  Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)\nCollecting typing-extensions>=4.6.0\n  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 45.6/45.6 kB 7.2 MB/s eta 0:00:00\nInstalling collected packages: typing-extensions, tomli, pluggy, iniconfig, exceptiongroup, pytest\nSuccessfully installed exceptiongroup-1.3.2 iniconfig-2.3.1 pluggy-1.7.0 pytest-8.3.3 tomli-2.5.0 typing-extensions-4.16.0\n",
+      "output": "Collecting pytest==8.3.3\n  Downloading pytest-8.3.3-py3-none-any.whl (342 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 342.3/342.3 kB 6.0 MB/s eta 0:00:00\nCollecting iniconfig\n  Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)\nCollecting pluggy<2,>=1.5\n  Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)\nCollecting exceptiongroup>=1.0.0rc8\n  Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)\nCollecting tomli>=1\n  Downloading tomli-2.5.0-py3-none-any.whl (14 kB)\nRequirement already satisfied: packaging in /usr/local/lib/python3.10/site-packages (from pytest==8.3.3->-r requirements.txt (line 1)) (26.3)\nCollecting typing-extensions>=4.6.0\n  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 45.6/45.6 kB 19.1 MB/s eta 0:00:00\nInstalling collected packages: typing-extensions, tomli, pluggy, iniconfig, exceptiongroup, pytest\nSuccessfully installed exceptiongroup-1.3.2 iniconfig-2.3.1 pluggy-1.7.0 pytest-8.3.3 tomli-2.5.0 typing-extensions-4.16.0\n",
       "diagnosis": null,
       "fix": null
     },

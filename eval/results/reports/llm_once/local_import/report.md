@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/local_import`
 **Result:** **STOPPED** - failed at check (MISSING_MODULE)
-**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 64.5s
+**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 2.3s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

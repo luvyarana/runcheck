@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/bad_pin`
 **Result:** **STOPPED** - failed at step 1 (BAD_PIN)
-**Planner:** llm · **Commands run:** 1 · **Fixes:** 0 · **Time:** 2.5s
+**Planner:** llm · **Commands run:** 1 · **Fixes:** 0 · **Time:** 2.3s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

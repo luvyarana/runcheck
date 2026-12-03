@@ -2,7 +2,7 @@
   "src": "eval/cases/wrong_python",
   "status": "VERIFIED",
   "reason": "tests check passed",
-  "seconds": 3.2,
+  "seconds": 3.4,
   "planner": "rules",
   "original_plan": {
     "python": "3.11",
@@ -58,7 +58,7 @@
       "cmd": "pip install -r requirements.txt",
       "ok": true,
       "code": 0,
-      "output": "Collecting pytest==8.3.3 (from -r requirements.txt (line 1))\n  Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)\nCollecting iniconfig (from pytest==8.3.3->-r requirements.txt (line 1))\n  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)\nRequirement already satisfied: packaging in /usr/local/lib/python3.11/site-packages (from pytest==8.3.3->-r requirements.txt (line 1)) (26.4)\nCollecting pluggy<2,>=1.5 (from pytest==8.3.3->-r requirements.txt (line 1))\n  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)\nDownloading pytest-8.3.3-py3-none-any.whl (342 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 342.3/342.3 kB 4.5 MB/s eta 0:00:00\nDownloading pluggy-1.7.0-py3-none-any.whl (27 kB)\nDownloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)\nInstalling collected packages: pluggy, iniconfig, pytest\nSuccessfully installed iniconfig-2.3.1 pluggy-1.7.0 pytest-8.3.3\n",
+      "output": "Collecting pytest==8.3.3 (from -r requirements.txt (line 1))\n  Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)\nCollecting iniconfig (from pytest==8.3.3->-r requirements.txt (line 1))\n  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)\nRequirement already satisfied: packaging in /usr/local/lib/python3.11/site-packages (from pytest==8.3.3->-r requirements.txt (line 1)) (26.4)\nCollecting pluggy<2,>=1.5 (from pytest==8.3.3->-r requirements.txt (line 1))\n  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)\nDownloading pytest-8.3.3-py3-none-any.whl (342 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 342.3/342.3 kB 5.0 MB/s eta 0:00:00\nDownloading pluggy-1.7.0-py3-none-any.whl (27 kB)\nDownloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)\nInstalling collected packages: pluggy, iniconfig, pytest\nSuccessfully installed iniconfig-2.3.1 pluggy-1.7.0 pytest-8.3.3\n",
       "diagnosis": null,
       "fix": null
     },
@@ -68,7 +68,7 @@
       "cmd": "pytest",
       "ok": false,
       "code": 2,
-      "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.7.0\nrootdir: /work\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n____________________ ERROR collecting tests/test_mathlib.py ____________________\nImportError while importing test module '/work/tests/test_mathlib.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_mathlib.py:1: in <module>\n    from mathlib import clamp, mean\nmathlib/__init__.py:1: in <module>\n    from typing import override  # 3.12+\nE   ImportError: cannot import name 'override' from 'typing' (/usr/local/lib/python3.11/typing.py)\n=========================== short test summary info ============================\nERROR tests/test_mathlib.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.04s ===============================\n",
+      "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.7.0\nrootdir: /work\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n____________________ ERROR collecting tests/test_mathlib.py ____________________\nImportError while importing test module '/work/tests/test_mathlib.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/test_mathlib.py:1: in <module>\n    from mathlib import clamp, mean\nmathlib/__init__.py:1: in <module>\n    from typing import override  # 3.12+\nE   ImportError: cannot import name 'override' from 'typing' (/usr/local/lib/python3.11/typing.py)\n=========================== short test summary info ============================\nERROR tests/test_mathlib.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.03s ===============================\n",
       "diagnosis": {
         "kind": "WRONG_PYTHON",
         "detail": "typing.override",

@@ -2,14 +2,14 @@
 
 **Repo:** `eval/cases/missing_test_tool`
 **Result:** **STOPPED** - failed at check (MISSING_COMMAND)
-**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 1.6s
+**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 1.9s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.
 
 ## Corrected setup guide
 
-1. Use **Python 3.10**.
+1. Use **Python 3.11**.
 2. `pip install -r requirements.txt`
 3. Run the tests: `pytest` - all pass.
 
@@ -32,6 +32,6 @@ No file changes were needed.
 
 ## Plan as first read from the README
 
-- Python 3.10; Python 3.10 (from LLM planner); plan by gemini-3.5-flash-lite
+- Python 3.11; Python 3.11 (from LLM planner); plan by gemini-3.5-flash-lite
 - Steps: `pip install -r requirements.txt`
 - Check (tests): `pytest`

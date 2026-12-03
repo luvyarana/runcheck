@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/wrong_req_name`
 **Result:** **VERIFIED** - script check passed
-**Planner:** llm · **Commands run:** 4 · **Fixes:** 1 · **Time:** 2.9s
+**Planner:** llm · **Commands run:** 4 · **Fixes:** 1 · **Time:** 2.5s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

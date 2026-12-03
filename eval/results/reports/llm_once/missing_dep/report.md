@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/missing_dep`
 **Result:** **STOPPED** - failed at check (MISSING_MODULE)
-**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 2.6s
+**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 2.0s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

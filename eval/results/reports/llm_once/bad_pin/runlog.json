@@ -2,7 +2,7 @@
   "src": "eval/cases/bad_pin",
   "status": "STOPPED",
   "reason": "failed at step 1 (BAD_PIN)",
-  "seconds": 2.5,
+  "seconds": 2.3,
   "planner": "llm",
   "original_plan": {
     "python": "3.11",
