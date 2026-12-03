@@ -2,7 +2,7 @@
 
 **Repo:** `https://github.com/geetxnshgoyal/uidai`
 **Result:** **STOPPED** - failed at step 2 (HARDCODED_PATH)
-**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 29.0s
+**Planner:** rules · **Commands run:** 2 · **Fixes:** 0 · **Time:** 26.6s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

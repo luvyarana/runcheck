@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/clean_script`
 **Result:** **VERIFIED** - script check passed
-**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 248.1s
+**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 246.5s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

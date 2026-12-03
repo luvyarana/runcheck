@@ -2,7 +2,7 @@
 
 **Repo:** `https://github.com/geetxnshgoyal/django-crm`
 **Result:** **VERIFIED** - web check passed
-**Planner:** rules · **Commands run:** 3 · **Fixes:** 0 · **Time:** 7.3s
+**Planner:** rules · **Commands run:** 3 · **Fixes:** 0 · **Time:** 6.8s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

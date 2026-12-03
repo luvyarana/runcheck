@@ -2,7 +2,7 @@
 
 **Repo:** `https://github.com/geetxnshgoyal/Instagram-CLI-python`
 **Result:** **STOPPED** - the program waits for keyboard input (a login or prompt); RunCheck does not type for you
-**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 28.3s
+**Planner:** llm · **Commands run:** 2 · **Fixes:** 0 · **Time:** 24.0s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

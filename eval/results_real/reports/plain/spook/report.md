@@ -2,7 +2,7 @@
 
 **Repo:** `https://github.com/geetxnshgoyal/spook`
 **Result:** **STOPPED** - failed at check (MISSING_MODULE)
-**Planner:** rules · **Commands run:** 1 · **Fixes:** 0 · **Time:** 1.4s
+**Planner:** rules · **Commands run:** 1 · **Fixes:** 0 · **Time:** 1.6s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

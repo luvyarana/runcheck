@@ -1,27 +1,27 @@
 plain         clean_script           VERIFIED  correct=True  fixes=0   1.5s  script check passed
-llm_once      clean_script           VERIFIED  correct=True  fixes=0 248.1s  script check passed
-runcheck      clean_script           VERIFIED  correct=True  fixes=0   1.8s  script check passed
-runcheck+llm  clean_script           VERIFIED  correct=True  fixes=0   2.2s  script check passed
-plain         uidai                  STOPPED   correct=False fixes=0  29.7s  failed at step 2 (HARDCODED_PATH)
-llm_once      uidai                  STOPPED   correct=False fixes=0  27.6s  failed at step 2 (HARDCODED_PATH)
-runcheck      uidai                  STOPPED   correct=False fixes=0  22.5s  code reads /Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric, a path on the author's machine; that data is not in the repo
-runcheck+llm  uidai                  STOPPED   correct=False fixes=0  26.7s  code reads /Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric, a path on the author's machine; that data is not in the repo
-plain         django-crm             VERIFIED  correct=False fixes=0   7.3s  web check passed
-llm_once      django-crm             VERIFIED  correct=False fixes=0   7.8s  web check passed
-runcheck      django-crm             VERIFIED  correct=False fixes=0   5.7s  web check passed
-runcheck+llm  django-crm             VERIFIED  correct=False fixes=0   7.2s  web check passed
-plain         cyber-incident         VERIFIED  correct=False fixes=0  38.4s  web check passed
-llm_once      cyber-incident         VERIFIED  correct=False fixes=0  35.4s  web check passed
-runcheck      cyber-incident         VERIFIED  correct=False fixes=0  32.9s  web check passed
-runcheck+llm  cyber-incident         VERIFIED  correct=False fixes=0  35.5s  web check passed
-plain         Instagram-CLI-python   STOPPED   correct=False fixes=0  23.9s  failed at check (NEEDS_INPUT)
-llm_once      Instagram-CLI-python   STOPPED   correct=False fixes=0  23.9s  failed at check (NEEDS_INPUT)
-runcheck      Instagram-CLI-python   STOPPED   correct=False fixes=0  21.3s  the program waits for keyboard input (a login or prompt); RunCheck does not type for you
-runcheck+llm  Instagram-CLI-python   STOPPED   correct=False fixes=0  28.8s  the program waits for keyboard input (a login or prompt); RunCheck does not type for you
-plain         spook                  STOPPED   correct=False fixes=0   1.4s  failed at check (MISSING_MODULE)
-llm_once      spook                  STOPPED   correct=False fixes=0   2.5s  failed at check (MISSING_MODULE)
-runcheck      spook                  STOPPED   correct=False fixes=0  14.2s  requires a secret (DefaultCredentialsError); not attempted - RunCheck never asks for or stores keys
-runcheck+llm  spook                  STOPPED   correct=False fixes=0  13.7s  requires a secret (DefaultCredentialsError); not attempted - RunCheck never asks for or stores keys
+llm_once      clean_script           VERIFIED  correct=True  fixes=0 246.5s  script check passed
+runcheck      clean_script           VERIFIED  correct=True  fixes=0   1.5s  script check passed
+runcheck+llm  clean_script           VERIFIED  correct=True  fixes=0   2.0s  script check passed
+plain         uidai                  STOPPED   correct=-     fixes=0  27.3s  failed at step 2 (HARDCODED_PATH)
+llm_once      uidai                  STOPPED   correct=-     fixes=0  35.4s  failed at step 2 (HARDCODED_PATH)
+runcheck      uidai                  STOPPED   correct=-     fixes=0  23.0s  code reads /Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric, a path on the author's machine; that data is not in the repo
+runcheck+llm  uidai                  STOPPED   correct=-     fixes=0  28.0s  code reads /Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric, a path on the author's machine; that data is not in the repo
+plain         django-crm             VERIFIED  correct=-     fixes=0   6.8s  web check passed
+llm_once      django-crm             VERIFIED  correct=-     fixes=0   7.2s  web check passed
+runcheck      django-crm             VERIFIED  correct=-     fixes=0   7.9s  web check passed
+runcheck+llm  django-crm             VERIFIED  correct=-     fixes=0   8.5s  web check passed
+plain         cyber-incident         VERIFIED  correct=-     fixes=0  41.8s  web check passed
+llm_once      cyber-incident         VERIFIED  correct=-     fixes=0  56.7s  web check passed
+runcheck      cyber-incident         VERIFIED  correct=-     fixes=0  36.3s  web check passed
+runcheck+llm  cyber-incident         VERIFIED  correct=-     fixes=0  40.0s  web check passed
+plain         Instagram-CLI-python   STOPPED   correct=-     fixes=0  30.5s  failed at check (NEEDS_INPUT)
+llm_once      Instagram-CLI-python   STOPPED   correct=-     fixes=0  22.4s  failed at check (NEEDS_INPUT)
+runcheck      Instagram-CLI-python   STOPPED   correct=-     fixes=0  20.1s  the program waits for keyboard input (a login or prompt); RunCheck does not type for you
+runcheck+llm  Instagram-CLI-python   STOPPED   correct=-     fixes=0  24.5s  the program waits for keyboard input (a login or prompt); RunCheck does not type for you
+plain         spook                  STOPPED   correct=-     fixes=0   1.6s  failed at check (MISSING_MODULE)
+llm_once      spook                  STOPPED   correct=-     fixes=0   2.6s  failed at check (MISSING_MODULE)
+runcheck      spook                  STOPPED   correct=-     fixes=0  14.9s  requires a secret (DefaultCredentialsError); not attempted - RunCheck never asks for or stores keys
+runcheck+llm  spook                  STOPPED   correct=-     fixes=0  12.0s  requires a secret (DefaultCredentialsError); not attempted - RunCheck never asks for or stores keys
 # RunCheck evaluation results
 
 | System | Broken repos verified-running | Unfixable repos stopped correctly | Clean controls verified, no false fixes | Manual steps avoided (fixes in verified runs) | Mean time |
@@ -39,24 +39,24 @@ runcheck+llm  spook                  STOPPED   correct=False fixes=0  13.7s  req
 | llm_once | clean_script | fix | VERIFIED | yes | 0 | script check passed |
 | runcheck | clean_script | fix | VERIFIED | yes | 0 | script check passed |
 | runcheck+llm | clean_script | fix | VERIFIED | yes | 0 | script check passed |
-| plain | uidai | unknown | STOPPED | no | 0 | failed at step 2 (HARDCODED_PATH) |
-| llm_once | uidai | unknown | STOPPED | no | 0 | failed at step 2 (HARDCODED_PATH) |
-| runcheck | uidai | unknown | STOPPED | no | 0 | code reads /Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric, a path on the author's machine; that data is not in the repo |
-| runcheck+llm | uidai | unknown | STOPPED | no | 0 | code reads /Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric, a path on the author's machine; that data is not in the repo |
-| plain | django-crm | unknown | VERIFIED | no | 0 | web check passed |
-| llm_once | django-crm | unknown | VERIFIED | no | 0 | web check passed |
-| runcheck | django-crm | unknown | VERIFIED | no | 0 | web check passed |
-| runcheck+llm | django-crm | unknown | VERIFIED | no | 0 | web check passed |
-| plain | cyber-incident | unknown | VERIFIED | no | 0 | web check passed |
-| llm_once | cyber-incident | unknown | VERIFIED | no | 0 | web check passed |
-| runcheck | cyber-incident | unknown | VERIFIED | no | 0 | web check passed |
-| runcheck+llm | cyber-incident | unknown | VERIFIED | no | 0 | web check passed |
-| plain | Instagram-CLI-python | unknown | STOPPED | no | 0 | failed at check (NEEDS_INPUT) |
-| llm_once | Instagram-CLI-python | unknown | STOPPED | no | 0 | failed at check (NEEDS_INPUT) |
-| runcheck | Instagram-CLI-python | unknown | STOPPED | no | 0 | the program waits for keyboard input (a login or prompt); RunCheck does not type for you |
-| runcheck+llm | Instagram-CLI-python | unknown | STOPPED | no | 0 | the program waits for keyboard input (a login or prompt); RunCheck does not type for you |
-| plain | spook | unknown | STOPPED | no | 0 | failed at check (MISSING_MODULE) |
-| llm_once | spook | unknown | STOPPED | no | 0 | failed at check (MISSING_MODULE) |
-| runcheck | spook | unknown | STOPPED | no | 0 | requires a secret (DefaultCredentialsError); not attempted - RunCheck never asks for or stores keys |
-| runcheck+llm | spook | unknown | STOPPED | no | 0 | requires a secret (DefaultCredentialsError); not attempted - RunCheck never asks for or stores keys |
+| plain | uidai | unknown | STOPPED | - | 0 | failed at step 2 (HARDCODED_PATH) |
+| llm_once | uidai | unknown | STOPPED | - | 0 | failed at step 2 (HARDCODED_PATH) |
+| runcheck | uidai | unknown | STOPPED | - | 0 | code reads /Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric, a path on the author's machine; that data is not in the repo |
+| runcheck+llm | uidai | unknown | STOPPED | - | 0 | code reads /Users/geetanshgoyal/Downloads/uidai/api_data_aadhar_biometric, a path on the author's machine; that data is not in the repo |
+| plain | django-crm | unknown | VERIFIED | - | 0 | web check passed |
+| llm_once | django-crm | unknown | VERIFIED | - | 0 | web check passed |
+| runcheck | django-crm | unknown | VERIFIED | - | 0 | web check passed |
+| runcheck+llm | django-crm | unknown | VERIFIED | - | 0 | web check passed |
+| plain | cyber-incident | unknown | VERIFIED | - | 0 | web check passed |
+| llm_once | cyber-incident | unknown | VERIFIED | - | 0 | web check passed |
+| runcheck | cyber-incident | unknown | VERIFIED | - | 0 | web check passed |
+| runcheck+llm | cyber-incident | unknown | VERIFIED | - | 0 | web check passed |
+| plain | Instagram-CLI-python | unknown | STOPPED | - | 0 | failed at check (NEEDS_INPUT) |
+| llm_once | Instagram-CLI-python | unknown | STOPPED | - | 0 | failed at check (NEEDS_INPUT) |
+| runcheck | Instagram-CLI-python | unknown | STOPPED | - | 0 | the program waits for keyboard input (a login or prompt); RunCheck does not type for you |
+| runcheck+llm | Instagram-CLI-python | unknown | STOPPED | - | 0 | the program waits for keyboard input (a login or prompt); RunCheck does not type for you |
+| plain | spook | unknown | STOPPED | - | 0 | failed at check (MISSING_MODULE) |
+| llm_once | spook | unknown | STOPPED | - | 0 | failed at check (MISSING_MODULE) |
+| runcheck | spook | unknown | STOPPED | - | 0 | requires a secret (DefaultCredentialsError); not attempted - RunCheck never asks for or stores keys |
+| runcheck+llm | spook | unknown | STOPPED | - | 0 | requires a secret (DefaultCredentialsError); not attempted - RunCheck never asks for or stores keys |
 

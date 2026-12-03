@@ -2,7 +2,7 @@
   "src": "https://github.com/geetxnshgoyal/spook",
   "status": "STOPPED",
   "reason": "failed at check (MISSING_MODULE)",
-  "seconds": 1.4,
+  "seconds": 1.6,
   "planner": "rules",
   "original_plan": {
     "python": "3.11",
