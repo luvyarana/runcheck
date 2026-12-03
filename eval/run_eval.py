@@ -66,7 +66,9 @@ def main():
             t = time.monotonic()
             r = agent.run(src, cmd_timeout=a.timeout, max_steps=30, max_seconds=900, **SYSTEMS[system])
             label = os.path.basename(case.rstrip("/"))
-            report.write(r, os.path.join(out_dir, "reports", system, label), src)
+            # Name local cases relative to the repo, so published reports do not carry the author's home path.
+            shown = os.path.relpath(src, os.path.dirname(HERE)) if os.path.isdir(src) else src
+            report.write(r, os.path.join(out_dir, "reports", system, label), shown)
             shutil.rmtree(os.path.dirname(r.work), ignore_errors=True)
             row = {"system": system, **score(label, expected, stop_kind, r)}
             rows.append(row)
