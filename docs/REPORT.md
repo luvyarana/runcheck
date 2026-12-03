@@ -153,4 +153,4 @@ A whole-repo audit after the evaluation (`docs/AUDIT.md`) found 13 issues, all r
 | Luvya | Agent core | `agent.py`, `readme.py`, `diagnose.py`, `llm.py`, architecture diagram |
 | Geetansh | Sandbox and tools | `sandbox.py`, `tools.py`, denylist, Docker tests |
 | Vikas | Repair and verification | `repair.py`, `checks.py`, `report.py`, `cli.py`, README |
-| Ravi | Evaluation and docs | `eval/`, real-repo runs, this report; user interviews (`docs/INTERVIEW_GUIDE.md`) |
+| Ravi | Evaluation and docs | `eval/`, real-repo runs, this report |
