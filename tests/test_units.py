@@ -253,7 +253,7 @@ def test_gemini_plan_is_filtered(monkeypatch, tmp_path):
              '"rm -rf /"], "check": {"type": "script", "cmd": "python main.py", "expect": "OK"}}')
     fake = SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kw: SimpleNamespace(text=reply)))
     monkeypatch.setattr(llm, "_gemini_client", lambda: fake)
-    p = llm.plan("Run `python main.py`; you should see `OK`.", ["main.py"], str(tmp_path))
+    p = llm.plan("Run `python main.py`; you should see `OK`.", ["main.py", "requirements.txt"], str(tmp_path))
     assert p.python == "3.12" and p.steps == ["pip install -r requirements.txt"]
     assert (p.check.cmd, p.check.expect) == ("python main.py", "OK")
     assert "plan by gemini-test" in p.notes
@@ -281,4 +281,24 @@ def test_llm_cannot_weaken_the_success_check(monkeypatch, tmp_path):
     monkeypatch.setattr(llm, "_gemini_client", lambda: reply('{"type": "script", "cmd": "python main.py", "expect": "OK"}'))
     p = llm.plan(readme, ["main.py"], str(tmp_path))
     assert (p.check.cmd, p.check.expect) == ("python main.py", None)  # invented expected output dropped
+    llm.gemini_models.cache_clear()
+
+
+def test_llm_cannot_add_steps_outside_the_readme(monkeypatch, tmp_path):
+    """Found on a real repo: the model added `pip install -e .`, which hit a broken pyproject build backend."""
+    from types import SimpleNamespace
+    from runcheck import llm
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setenv("RUNCHECK_GEMINI_MODEL", "gemini-test")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("RUNCHECK_PROVIDER", raising=False)
+    llm.gemini_models.cache_clear()
+    monkeypatch.setattr(llm, "_working", 0)
+    text = ('{"python": "3.11", "steps": ["pip install fastapi", "pip install -r requirements.txt", "pip install -e .", '
+            '"pip install -r missing.txt"], "check": {"type": "web", "cmd": "uvicorn app:app", "port": 8000}}')
+    fake = SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kw: SimpleNamespace(text=text)))
+    monkeypatch.setattr(llm, "_gemini_client", lambda: fake)
+    p = llm.plan("```bash\npip install fastapi\nuvicorn app:app\n```", ["app.py", "requirements.txt"], str(tmp_path))
+    assert p.steps == ["pip install fastapi", "pip install -r requirements.txt"]
+    assert any("dropped" in n and "pip install -e ." in n for n in p.notes)
     llm.gemini_models.cache_clear()
