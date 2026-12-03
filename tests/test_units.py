@@ -253,8 +253,32 @@ def test_gemini_plan_is_filtered(monkeypatch, tmp_path):
              '"rm -rf /"], "check": {"type": "script", "cmd": "python main.py", "expect": "OK"}}')
     fake = SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kw: SimpleNamespace(text=reply)))
     monkeypatch.setattr(llm, "_gemini_client", lambda: fake)
-    p = llm.plan("# readme", ["main.py"], str(tmp_path))
+    p = llm.plan("Run `python main.py`; you should see `OK`.", ["main.py"], str(tmp_path))
     assert p.python == "3.12" and p.steps == ["pip install -r requirements.txt"]
     assert (p.check.cmd, p.check.expect) == ("python main.py", "OK")
     assert "plan by gemini-test" in p.notes
+    llm.gemini_models.cache_clear()
+
+
+def test_llm_cannot_weaken_the_success_check(monkeypatch, tmp_path):
+    """Found on real repos: the model swapped 'run the app' for `python -c "import main"`."""
+    from types import SimpleNamespace
+    from runcheck import llm
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setenv("RUNCHECK_GEMINI_MODEL", "gemini-test")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("RUNCHECK_PROVIDER", raising=False)
+    llm.gemini_models.cache_clear()
+    monkeypatch.setattr(llm, "_working", 0)
+    readme = "```bash\npip install instagrapi\npython main.py\n```"
+
+    def reply(check):
+        text = '{"python": "3.11", "steps": ["pip install instagrapi"], "check": %s}' % check
+        return SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kw: SimpleNamespace(text=text)))
+    monkeypatch.setattr(llm, "_gemini_client", lambda: reply('{"type": "tests", "cmd": "python -c \\"import main\\""}'))
+    p = llm.plan(readme, ["main.py"], str(tmp_path))
+    assert (p.check.type, p.check.cmd) == ("script", "python main.py")
+    monkeypatch.setattr(llm, "_gemini_client", lambda: reply('{"type": "script", "cmd": "python main.py", "expect": "OK"}'))
+    p = llm.plan(readme, ["main.py"], str(tmp_path))
+    assert (p.check.cmd, p.check.expect) == ("python main.py", None)  # invented expected output dropped
     llm.gemini_models.cache_clear()
