@@ -167,3 +167,9 @@ BYTES CASE CRASH: UnicodeDecodeError 'utf-8' codec can't decode byte 0xe9   # be
 One slip during the fixes: a partial commit of `eval/run_eval.py` left a duplicate `else:` (a syntax error) in a local commit. It was caught before pushing, amended, and every later commit was compile-checked first.
 
 After the fixes the evaluation was re-run: controlled results unchanged (runcheck and runcheck+llm 11/11, 3/3, 3/3; llm_once 1/11; plain 0/11); real repos unchanged and now scored "-" (no known answer); no report contains a home path. `pytest`: 62 passed.
+
+## Part 7 — Closing out (2026-12-03)
+
+- **History cleaned.** The author's home path appeared 4,284 times in old `eval/` reports. Every commit was rewritten to use repo-relative paths and force-pushed. Commit messages and final files are unchanged. Anyone with an old clone must re-clone.
+- **Report fits the limit.** The proposal asks for 3-5 pages; the report printed on six. Merged the duplicate real-repo tables and shortened long paragraphs; it now prints on five. `docs/REPORT.pdf` is the copy to submit.
+- **Left:** user interviews (Ravi, `docs/INTERVIEW_GUIDE.md`). When they are done, add a short "User feedback" paragraph to the report (§3) and re-check that it still fits on five pages.

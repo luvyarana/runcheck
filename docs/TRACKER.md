@@ -31,6 +31,8 @@ Last updated: 2026-12-03
 | M6.3 | Demo video | Ravi | ➖ | Dropped by the team (2026-12-03) |
 | M6.4 | LLM ablation (`llm_once`, `runcheck+llm`) | Luvya | ✅ | Gemini (`gemini-3.5-flash-lite`); 3 LLM failure modes found and fixed (REPORT §3.5) |
 | M7.1 | Whole-repo code audit and fixes | all | ✅ | `docs/AUDIT.md`: 13 findings, all fixed with tests |
+| M7.2 | Report within the 3-5 page limit, PDF | Ravi | ✅ | `docs/REPORT.pdf` (5 pages, A4) |
+| M7.3 | Remove the author's home path from git history | Luvya | ✅ | History rewritten and force-pushed; 0 matches in any commit |
 
 ## Change log
 
@@ -41,3 +43,4 @@ Last updated: 2026-12-03
 - 2026-12-03 — Real repos: ran all 5 in-scope public Python repos of a classmate (geetxnshgoyal). v1 crashed on a UTF-16 requirements.txt and mis-read two READMEs. Fixed: UTF-16 reading, fence-agnostic README fallback, Django runserver, `VAR=value` command prefixes, namespace imports (`google.cloud.*`), new stops for author-machine paths, interactive prompts and GCP credentials. Final: 2 verified, 3 correct stops. Controlled eval re-run with final code: unchanged (11/11, 3/3, 3/3). 41/41 tests pass. Demo video dropped; interview guide added.
 - 2026-12-03 — LLM round: added Gemini provider (Google AI Studio key). Fixed a closed-client bug and added a model fallback chain (newer flash models were overloaded; calls answered by gemini-3.5-flash-lite). The LLM runs exposed three failure modes, each fixed with a test: the model weakened the success check (2 false VERIFIED on real repos), invented a `pip install -e .` step, and ran the server as a setup step. Rule: the LLM plan must come from the README. Final: runcheck+llm 11/11, 3/3, 3/3 (same as rules); llm_once 1/11; real repos identical across RunCheck modes, no false successes. 48/48 tests pass.
 - 2026-12-03 — Code audit: 13 findings, all reproduced and fixed in separate commits with tests. Must-fix: repo symlinks could pull host files into the sandbox; non-UTF-8 output crashed runs; malformed LLM replies crashed runs. Also: whole-name path correction, stricter expected-output phrases, port for `--check web`, one-line CLI errors and temp cleanup, real-repo scoring '-', no home paths in reports, agent loop unit tests, dead code removed. 62/62 tests pass. Evaluation re-run.
+- 2026-12-03 — Removed the author's home path from all 48 commits (history rewritten, force-pushed; teammates must re-clone). Report trimmed from 6 to 5 printed pages (proposal limit 3-5) with no result changes; added `docs/REPORT.pdf`. Only the user interviews (M6.2, a human task) remain.
