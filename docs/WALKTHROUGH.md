@@ -150,3 +150,20 @@ Every LLM call in the evaluation was answered by `gemini-3.5-flash-lite`.
 | runcheck+llm (Gemini) | 11/11 | 3/3 | 3/3 |
 
 Real repos: both RunCheck modes give identical results (2 verified, 3 correct stops) and no system claims a false success. `pytest`: 48 passed.
+
+## Part 6 — Code audit (2026-12-03)
+
+A whole-repo audit found 13 issues (`docs/AUDIT.md`). Each was reproduced first, then fixed in its own commit.
+
+The two most serious, reproduced live:
+
+```text
+SYMLINK CASE: VERIFIED | container read: FAKE-HOST-SECRET-123      # before: host file leaked into the sandbox
+SYMLINK CASE after fix: STOPPED | ... no similar file is in the repo: notes.txt
+
+BYTES CASE CRASH: UnicodeDecodeError 'utf-8' codec can't decode byte 0xe9   # before: one Latin-1 byte ended the run
+```
+
+One slip during the fixes: a partial commit of `eval/run_eval.py` left a duplicate `else:` (a syntax error) in a local commit. It was caught before pushing, amended, and every later commit was compile-checked first.
+
+After the fixes the evaluation was re-run: controlled results unchanged (runcheck and runcheck+llm 11/11, 3/3, 3/3; llm_once 1/11; plain 0/11); real repos unchanged and now scored "-" (no known answer); no report contains a home path. `pytest`: 62 passed.
