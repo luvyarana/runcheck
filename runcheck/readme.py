@@ -94,7 +94,8 @@ def python_version(readme: str, root: str) -> tuple[str, str]:
 
 
 def expected_output(readme: str) -> str | None:
-    m = re.search(r"(?:should (?:see|print|output|get)|expected output|it prints?|outputs?)[^`\n]{0,80}`([^`\n]+)`",
+    # Only explicit phrases: "it outputs the PDF to `out/report.pdf`" names a file, not text on stdout.
+    m = re.search(r"(?:should (?:see|print|output|get)|expected output|you(?:'ll| will) see|it prints?)[^`\n]{0,80}`([^`\n]+)`",
                   readme, re.I)
     if m:
         return m.group(1).strip()

@@ -365,3 +365,13 @@ def test_path_fix_replaces_whole_names_only():
     assert replace_name(text, "main.py", "run.py") == \
         "Files: `domain.py`, `run.py`, `main.py.bak`. Run `python ./run.py` or `python run.py`."
     assert replace_name("pytest -q", "pytest -q", "python -m pytest -q") == "python -m pytest -q"
+
+
+@pytest.mark.parametrize("text,expect", [
+    ("Run it. It outputs the PDF to `out/report.pdf`.", None),
+    ("You should see `TOTAL 9 words`.", "TOTAL 9 words"),
+    ("You'll see `Server ready`.", "Server ready"),
+    ("It prints `done: 3`.", "done: 3"),
+])
+def test_expected_output_needs_an_explicit_phrase(text, expect):
+    assert readme.expected_output(text) == expect
