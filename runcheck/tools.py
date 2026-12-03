@@ -21,8 +21,8 @@ IMPORT_TO_PKG = {
     "MySQLdb": "mysqlclient", "psycopg2": "psycopg2-binary", "Levenshtein": "python-Levenshtein",
     "multipart": "python-multipart", "jose": "python-jose", "socketio": "python-socketio",
     "engineio": "python-engineio", "slugify": "python-slugify", "gi": "PyGObject", "usb": "pyusb",
-    "zmq": "pyzmq", "win32api": "pywin32", "Bio": "biopython", "nacl": "PyNaCl", "lxml": "lxml",
-    "tensorflow": "tensorflow", "torch": "torch", "faiss": "faiss-cpu", "sentencepiece": "sentencepiece",
+    "zmq": "pyzmq", "win32api": "pywin32", "Bio": "biopython", "nacl": "PyNaCl",
+    "faiss": "faiss-cpu",
 }
 REPO_URL = re.compile(r"^https://(github\.com|gitlab\.com|bitbucket\.org)/[\w.-]+/[\w.-]+(\.git)?/?$")
 
