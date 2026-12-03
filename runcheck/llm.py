@@ -12,6 +12,7 @@ from functools import lru_cache
 
 from .diagnose import KINDS, Diagnosis
 from .readme import KNOWN_HEADS, SUPPORTED_PY, Check, Plan, head, infer_check, kind, server_cmd
+from .readme import plan as rule_plan
 
 CLAUDE_MODEL = os.environ.get("RUNCHECK_MODEL", "claude-opus-5-5")
 SYSTEM = (
@@ -151,8 +152,9 @@ def plan(readme: str, files: list[str], root: str) -> Plan | None:
         '"check": {"type": "script|web|tests", "cmd": "...", "expect": "text or null", "port": int or null, '
         '"path": "/health or /"}}\n'
         "steps = install/setup commands in order (skip git clone, venv creation and activation). "
-        "check = the one command that proves the project works: the main script (with expected output if the "
-        "README states it), the web server command, or the test command.\n"
+        "check = the one command from the README that proves the project works: the main script (with expected "
+        "output only if the README states it), the web server command, or the test command. Copy it exactly from the "
+        "README; never invent a weaker check such as an import or python -c.\n"
         f"<untrusted_readme>\n{readme[:30000]}\n</untrusted_readme>\n"
         f"<files>\n{chr(10).join(files[:400])}\n</files>"
     )
@@ -165,15 +167,23 @@ def plan(readme: str, files: list[str], root: str) -> Plan | None:
         return None
     py = str(data.get("python") or "3.11")
     py = py if py in SUPPORTED_PY else "3.11"
-    if c["type"] == "web":
+    notes = [f"Python {py} (from LLM planner)", f"plan by {model_name()}"]
+    readme_words = " ".join(readme.split())
+    grounded = " ".join(c["cmd"].split()) in readme_words and not re.search(r"\bpython3?\s+-c\b", c["cmd"])
+    if not grounded:
+        # The model may not redefine success (e.g. `python -c "import main"`): the check comes from the README.
+        check = rule_plan(readme, root, files).check
+        notes.append(f"LLM check {c['cmd']!r} is not a README command; using the README's check")
+    elif c["type"] == "web":
         check = Check("web", server_cmd(c["cmd"]), port=int(c.get("port") or 5000), path=c.get("path") or "/")
     elif c["type"] == "tests":
         check = Check("tests", c["cmd"])
     else:
-        check = Check("script", c["cmd"], expect=c.get("expect") or None)
+        expect = c.get("expect") or None
+        check = Check("script", c["cmd"], expect=expect if expect and expect in readme else None)
     if check.type != "web" and infer_check(check.cmd, readme, root, files).type == "web":
         check = infer_check(check.cmd, readme, root, files)
-    return Plan(py, steps, check, [f"Python {py} (from LLM planner)", f"plan by {model_name()}"])
+    return Plan(py, steps, check, notes)
 
 
 def classify(output: str, cmd: str) -> Diagnosis | None:
