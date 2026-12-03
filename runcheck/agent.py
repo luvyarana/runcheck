@@ -59,10 +59,13 @@ def run(src: str, *, use_llm=False, max_steps=30, max_seconds=1200, cmd_timeout=
     """repair_enabled=False gives the plain-script baseline: run the README once, same check."""
     t0 = time.monotonic()
     tmp = tempfile.mkdtemp(prefix="runcheck-")
-    pristine = clone_repo(src, os.path.join(tmp, "original"))
-    work = shutil.copytree(pristine, os.path.join(tmp, "work"), symlinks=True)
-
-    plan, planner, readme_name = make_plan(work, use_llm)
+    try:
+        pristine = clone_repo(src, os.path.join(tmp, "original"))
+        work = shutil.copytree(pristine, os.path.join(tmp, "work"), symlinks=True)
+        plan, planner, readme_name = make_plan(work, use_llm)
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
     for k, v in (overrides or {}).items():
         if v is not None:
             setattr(plan.check if k in ("type", "cmd", "expect", "port", "path") else plan, k, v)
@@ -123,6 +126,9 @@ def run(src: str, *, use_llm=False, max_steps=30, max_seconds=1200, cmd_timeout=
             if fix.python:  # new container: earlier installs are gone, so those fixes may be needed again
                 tried = {k for k in tried if k[0] == "python"}
                 seen.clear()
+    except BaseException:  # the caller never gets a result, so nobody else will clean up
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
     finally:
         sb.stop()
         res.seconds = round(time.monotonic() - t0, 1)

@@ -3,6 +3,7 @@ import argparse
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 from . import agent, llm, report
@@ -47,14 +48,24 @@ def main(argv=None):
 
     if not shutil.which("docker"):
         sys.exit("runcheck: docker not found. Install Docker and start it.")
+    if subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
+        sys.exit("runcheck: Docker is installed but not running. Start Docker Desktop and try again.")
     if a.llm and not llm.available():
         print("runcheck: --llm needs ANTHROPIC_API_KEY (pip install anthropic) or GEMINI_API_KEY (pip install google-genai); using rules only.")
     name = re.sub(r"\.git$", "", os.path.basename(a.src.rstrip("/"))) or "repo"
     out = a.out or os.path.join("runcheck-out", name)
     overrides = {k: getattr(a, k) for k in ("type", "cmd", "expect", "port", "path", "python")}
 
-    r = agent.run(a.src, use_llm=a.llm, max_steps=a.max_steps, max_seconds=int(a.max_minutes * 60),
-                  cmd_timeout=a.timeout, overrides=overrides, log=log)
+    try:
+        r = agent.run(a.src, use_llm=a.llm, max_steps=a.max_steps, max_seconds=int(a.max_minutes * 60),
+                      cmd_timeout=a.timeout, overrides=overrides, log=log)
+    except ValueError as e:  # not a local folder or a supported https Git URL
+        print(f"runcheck: {e}", file=sys.stderr)
+        return 2
+    except subprocess.CalledProcessError as e:
+        detail = (e.stderr or "").strip().splitlines()[-1:] if isinstance(e.stderr, str) else []
+        print(f"runcheck: `{' '.join(map(str, e.cmd[:3]))}` failed{': ' + detail[0] if detail else ''}", file=sys.stderr)
+        return 2
     report.write(r, out, a.src)
     if llm.last_error:
         print(f"note: {llm.last_error}")

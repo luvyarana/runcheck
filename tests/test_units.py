@@ -381,3 +381,14 @@ def test_port_for_reads_the_script(tmp_path):
     (tmp_path / "server.py").write_text("app.run(host='0.0.0.0', port=7000)")
     assert readme.port_for("python server.py", str(tmp_path)) == 7000
     assert readme.port_for("uvicorn api:app", str(tmp_path)) == 8000
+
+
+def test_cli_reports_bad_source_without_traceback(monkeypatch, capsys, tmp_path):
+    import subprocess
+    import tempfile
+    from runcheck import cli
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0))  # pretend Docker is up
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    assert cli.main([str(tmp_path / "does-not-exist")]) == 2
+    assert "not a local directory" in capsys.readouterr().err
+    assert not any(tmp_path.glob("runcheck-*"))   # temp folder cleaned up
