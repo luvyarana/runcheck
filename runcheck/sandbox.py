@@ -38,7 +38,9 @@ class Result:
 
 
 def _docker(*args, timeout=600, check=True):
-    return subprocess.run(["docker", *args], capture_output=True, text=True, timeout=timeout, check=check)
+    # errors="replace": repo programs may print any bytes; strict UTF-8 decoding crashed the whole run.
+    return subprocess.run(["docker", *args], capture_output=True, text=True, errors="replace",
+                          timeout=timeout, check=check)
 
 
 class Sandbox:

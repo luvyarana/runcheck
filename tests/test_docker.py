@@ -22,6 +22,8 @@ def test_sandbox_limits(tmp_path):
         t = sb.exec("sleep 30")
         assert t.timed_out                                        # killed at the per-command timeout
         assert sb.exec("sudo ls").denied
+        latin1 = sb.exec("python -c 'import sys; sys.stdout.buffer.write(bytes([99, 97, 102, 233, 255]))'")
+        assert latin1.ok and latin1.output.startswith("caf")    # non-UTF-8 output must not crash
         mem = sb.exec("cat /sys/fs/cgroup/memory.max").output.strip()
         assert mem == str(1024 ** 3)                              # 1 GiB cap
 
