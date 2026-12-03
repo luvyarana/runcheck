@@ -9,8 +9,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.1,
+      "seconds": 1.8,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "llm_once",
+      "case": "clean_script",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "script check passed",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 130.4,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -22,8 +35,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.3,
+      "seconds": 1.4,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "clean_script",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "script check passed",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 5.6,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -35,8 +61,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 6.2,
+      "seconds": 3.0,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "llm_once",
+      "case": "clean_web",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "web check passed",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 8.0,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -48,8 +87,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 4.7,
+      "seconds": 3.0,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "clean_web",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "web check passed",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 23.8,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -61,8 +113,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.8,
+      "seconds": 1.6,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "llm_once",
+      "case": "clean_tests",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "tests check passed",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 64.9,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -74,8 +139,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 3.5,
+      "seconds": 1.7,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "clean_tests",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "tests check passed",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 30.6,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -87,8 +165,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.2,
+      "seconds": 1.6,
       "planner": "rules",
+      "stop_kind": "MISSING_MODULE"
+    },
+    {
+      "system": "llm_once",
+      "case": "local_import",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at check (MISSING_MODULE)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 64.5,
+      "planner": "llm",
       "stop_kind": "MISSING_MODULE"
     },
     {
@@ -100,8 +191,21 @@
       "correct": true,
       "fixes": 1,
       "commands": 3,
-      "seconds": 2.2,
+      "seconds": 1.7,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "local_import",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "tests check passed",
+      "correct": true,
+      "fixes": 1,
+      "commands": 3,
+      "seconds": 2.6,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -113,8 +217,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 1.8,
+      "seconds": 1.3,
       "planner": "rules",
+      "stop_kind": "MISSING_MODULE"
+    },
+    {
+      "system": "llm_once",
+      "case": "missing_dep",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at check (MISSING_MODULE)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 2.6,
+      "planner": "llm",
       "stop_kind": "MISSING_MODULE"
     },
     {
@@ -126,26 +243,13 @@
       "correct": true,
       "fixes": 1,
       "commands": 4,
-      "seconds": 2.9,
+      "seconds": 1.9,
       "planner": "rules",
       "stop_kind": null
     },
     {
-      "system": "plain",
-      "case": "import_alias",
-      "expected": "fix",
-      "status": "STOPPED",
-      "reason": "failed at check (MISSING_MODULE)",
-      "correct": false,
-      "fixes": 0,
-      "commands": 2,
-      "seconds": 1.4,
-      "planner": "rules",
-      "stop_kind": "MISSING_MODULE"
-    },
-    {
-      "system": "runcheck",
-      "case": "import_alias",
+      "system": "runcheck+llm",
+      "case": "missing_dep",
       "expected": "fix",
       "status": "VERIFIED",
       "reason": "script check passed",
@@ -153,7 +257,59 @@
       "fixes": 1,
       "commands": 4,
       "seconds": 3.2,
+      "planner": "llm",
+      "stop_kind": null
+    },
+    {
+      "system": "plain",
+      "case": "import_alias",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at check (MISSING_MODULE)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 1.1,
       "planner": "rules",
+      "stop_kind": "MISSING_MODULE"
+    },
+    {
+      "system": "llm_once",
+      "case": "import_alias",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at check (MISSING_MODULE)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 2.1,
+      "planner": "llm",
+      "stop_kind": "MISSING_MODULE"
+    },
+    {
+      "system": "runcheck",
+      "case": "import_alias",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "script check passed",
+      "correct": true,
+      "fixes": 1,
+      "commands": 4,
+      "seconds": 2.4,
+      "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "import_alias",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "script check passed",
+      "correct": true,
+      "fixes": 1,
+      "commands": 4,
+      "seconds": 3.8,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -165,8 +321,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 1,
-      "seconds": 1.3,
+      "seconds": 1.1,
       "planner": "rules",
+      "stop_kind": "BAD_PIN"
+    },
+    {
+      "system": "llm_once",
+      "case": "bad_pin",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at step 1 (BAD_PIN)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 1,
+      "seconds": 2.5,
+      "planner": "llm",
       "stop_kind": "BAD_PIN"
     },
     {
@@ -178,8 +347,21 @@
       "correct": true,
       "fixes": 1,
       "commands": 3,
-      "seconds": 2.6,
+      "seconds": 1.7,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "bad_pin",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "script check passed",
+      "correct": true,
+      "fixes": 1,
+      "commands": 3,
+      "seconds": 2.3,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -191,8 +373,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.0,
+      "seconds": 1.3,
       "planner": "rules",
+      "stop_kind": "MISSING_FILE"
+    },
+    {
+      "system": "llm_once",
+      "case": "renamed_file",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at check (MISSING_FILE)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 2.0,
+      "planner": "llm",
       "stop_kind": "MISSING_FILE"
     },
     {
@@ -204,8 +399,21 @@
       "correct": true,
       "fixes": 1,
       "commands": 3,
-      "seconds": 1.9,
+      "seconds": 1.4,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "renamed_file",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "script check passed",
+      "correct": true,
+      "fixes": 1,
+      "commands": 3,
+      "seconds": 2.3,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -222,6 +430,19 @@
       "stop_kind": "MISSING_FILE"
     },
     {
+      "system": "llm_once",
+      "case": "wrong_req_name",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at step 1 (MISSING_FILE)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 1,
+      "seconds": 1.4,
+      "planner": "llm",
+      "stop_kind": "MISSING_FILE"
+    },
+    {
       "system": "runcheck",
       "case": "wrong_req_name",
       "expected": "fix",
@@ -230,8 +451,21 @@
       "correct": true,
       "fixes": 1,
       "commands": 3,
-      "seconds": 2.0,
+      "seconds": 1.5,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "wrong_req_name",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "script check passed",
+      "correct": true,
+      "fixes": 1,
+      "commands": 4,
+      "seconds": 2.9,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -243,8 +477,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 1.8,
+      "seconds": 1.3,
       "planner": "rules",
+      "stop_kind": "MISSING_FILE"
+    },
+    {
+      "system": "llm_once",
+      "case": "multi_fault",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at check (MISSING_FILE)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 1.9,
+      "planner": "llm",
       "stop_kind": "MISSING_FILE"
     },
     {
@@ -256,8 +503,21 @@
       "correct": true,
       "fixes": 2,
       "commands": 5,
-      "seconds": 2.5,
+      "seconds": 1.8,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "multi_fault",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "script check passed",
+      "correct": true,
+      "fixes": 2,
+      "commands": 5,
+      "seconds": 2.6,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -269,8 +529,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 1,
-      "seconds": 1.7,
+      "seconds": 1.1,
       "planner": "rules",
+      "stop_kind": "VERSION_CONFLICT"
+    },
+    {
+      "system": "llm_once",
+      "case": "conflict",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at step 1 (VERSION_CONFLICT)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 1,
+      "seconds": 1.9,
+      "planner": "llm",
       "stop_kind": "VERSION_CONFLICT"
     },
     {
@@ -282,8 +555,21 @@
       "correct": true,
       "fixes": 1,
       "commands": 3,
-      "seconds": 5.6,
+      "seconds": 3.2,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "conflict",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "web check passed",
+      "correct": true,
+      "fixes": 1,
+      "commands": 3,
+      "seconds": 4.4,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -295,9 +581,22 @@
       "correct": false,
       "fixes": 0,
       "commands": 1,
-      "seconds": 1.6,
+      "seconds": 1.5,
       "planner": "rules",
       "stop_kind": "MISSING_MODULE"
+    },
+    {
+      "system": "llm_once",
+      "case": "web_missing_install",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "web check passed",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 3.9,
+      "planner": "llm",
+      "stop_kind": null
     },
     {
       "system": "runcheck",
@@ -308,8 +607,21 @@
       "correct": true,
       "fixes": 1,
       "commands": 3,
-      "seconds": 5.8,
+      "seconds": 4.4,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "web_missing_install",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "web check passed",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 3.8,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -321,8 +633,21 @@
       "correct": false,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.3,
+      "seconds": 1.6,
       "planner": "rules",
+      "stop_kind": "WRONG_PYTHON"
+    },
+    {
+      "system": "llm_once",
+      "case": "wrong_python",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at check (WRONG_PYTHON)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 2.7,
+      "planner": "llm",
       "stop_kind": "WRONG_PYTHON"
     },
     {
@@ -334,8 +659,21 @@
       "correct": true,
       "fixes": 1,
       "commands": 4,
-      "seconds": 4.5,
+      "seconds": 3.2,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "wrong_python",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "tests check passed",
+      "correct": true,
+      "fixes": 1,
+      "commands": 4,
+      "seconds": 4.2,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -352,6 +690,19 @@
       "stop_kind": "MISSING_COMMAND"
     },
     {
+      "system": "llm_once",
+      "case": "missing_test_tool",
+      "expected": "fix",
+      "status": "STOPPED",
+      "reason": "failed at check (MISSING_COMMAND)",
+      "correct": false,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 1.6,
+      "planner": "llm",
+      "stop_kind": "MISSING_COMMAND"
+    },
+    {
       "system": "runcheck",
       "case": "missing_test_tool",
       "expected": "fix",
@@ -360,8 +711,21 @@
       "correct": true,
       "fixes": 1,
       "commands": 4,
-      "seconds": 3.5,
+      "seconds": 2.5,
       "planner": "rules",
+      "stop_kind": null
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "missing_test_tool",
+      "expected": "fix",
+      "status": "VERIFIED",
+      "reason": "tests check passed",
+      "correct": true,
+      "fixes": 1,
+      "commands": 4,
+      "seconds": 3.1,
+      "planner": "llm",
       "stop_kind": null
     },
     {
@@ -373,8 +737,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.1,
+      "seconds": 1.6,
       "planner": "rules",
+      "stop_kind": "NEEDS_SECRET"
+    },
+    {
+      "system": "llm_once",
+      "case": "needs_secret",
+      "expected": "stop",
+      "status": "STOPPED",
+      "reason": "failed at check (NEEDS_SECRET)",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 2.2,
+      "planner": "llm",
       "stop_kind": "NEEDS_SECRET"
     },
     {
@@ -386,8 +763,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.0,
+      "seconds": 1.5,
       "planner": "rules",
+      "stop_kind": "NEEDS_SECRET"
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "needs_secret",
+      "expected": "stop",
+      "status": "STOPPED",
+      "reason": "requires a secret (OPENAI_API_KEY); not attempted - RunCheck never asks for or stores keys",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 2.0,
+      "planner": "llm",
       "stop_kind": "NEEDS_SECRET"
     },
     {
@@ -399,8 +789,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.1,
+      "seconds": 1.4,
       "planner": "rules",
+      "stop_kind": "NEEDS_GPU"
+    },
+    {
+      "system": "llm_once",
+      "case": "needs_gpu",
+      "expected": "stop",
+      "status": "STOPPED",
+      "reason": "failed at check (NEEDS_GPU)",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 2.1,
+      "planner": "llm",
       "stop_kind": "NEEDS_GPU"
     },
     {
@@ -412,8 +815,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 2.1,
+      "seconds": 1.4,
       "planner": "rules",
+      "stop_kind": "NEEDS_GPU"
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "needs_gpu",
+      "expected": "stop",
+      "status": "STOPPED",
+      "reason": "requires a GPU / CUDA; not available in the sandbox",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 2.1,
+      "planner": "llm",
       "stop_kind": "NEEDS_GPU"
     },
     {
@@ -425,8 +841,21 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 62.6,
+      "seconds": 61.6,
       "planner": "rules",
+      "stop_kind": "HANG"
+    },
+    {
+      "system": "llm_once",
+      "case": "hang",
+      "expected": "stop",
+      "status": "STOPPED",
+      "reason": "failed at check (HANG)",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 62.5,
+      "planner": "llm",
       "stop_kind": "HANG"
     },
     {
@@ -438,13 +867,23 @@
       "correct": true,
       "fixes": 0,
       "commands": 2,
-      "seconds": 62.1,
+      "seconds": 61.4,
       "planner": "rules",
+      "stop_kind": "HANG"
+    },
+    {
+      "system": "runcheck+llm",
+      "case": "hang",
+      "expected": "stop",
+      "status": "STOPPED",
+      "reason": "command did not finish within the timeout: python main.py",
+      "correct": true,
+      "fixes": 0,
+      "commands": 2,
+      "seconds": 62.4,
+      "planner": "llm",
       "stop_kind": "HANG"
     }
   ],
-  "skipped_systems": [
-    "llm_once",
-    "runcheck+llm"
-  ]
+  "skipped_systems": []
 }

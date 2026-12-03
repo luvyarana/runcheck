@@ -1,0 +1,11 @@
+--- a/README.md
++++ b/README.md
+@@ -10,7 +10,7 @@
+ git clone https://github.com/example/word-stats
+ cd word-stats
+ pip install -r requirements.txt
+-python main.py
++python run.py
+ ```
+ 
+ You should see `TOTAL 9 words`.

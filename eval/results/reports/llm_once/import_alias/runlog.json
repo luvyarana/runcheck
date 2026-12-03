@@ -1,0 +1,68 @@
+{
+  "src": "eval/cases/import_alias",
+  "status": "STOPPED",
+  "reason": "failed at check (MISSING_MODULE)",
+  "seconds": 2.1,
+  "planner": "llm",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from LLM planner)",
+      "plan by gemini-3.5-flash-lite"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from LLM planner)",
+      "plan by gemini-3.5-flash-lite"
+    ]
+  },
+  "fixes": [],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": true,
+      "code": 0,
+      "output": "Collecting tabulate==0.9.0 (from -r requirements.txt (line 1))\n  Downloading tabulate-0.9.0-py3-none-any.whl.metadata (34 kB)\nDownloading tabulate-0.9.0-py3-none-any.whl (35 kB)\nInstalling collected packages: tabulate\nSuccessfully installed tabulate-0.9.0\n",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "target": "check",
+      "cmd": "python main.py",
+      "ok": false,
+      "code": 1,
+      "output": "Traceback (most recent call last):\n  File \"/work/main.py\", line 1, in <module>\n    import yaml\nModuleNotFoundError: No module named 'yaml'\n",
+      "diagnosis": {
+        "kind": "MISSING_MODULE",
+        "detail": "yaml",
+        "evidence": "ModuleNotFoundError: No module named 'yaml'"
+      },
+      "fix": null
+    }
+  ]
+}

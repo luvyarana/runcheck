@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/local_import`
 **Result:** **VERIFIED** - tests check passed
-**Planner:** rules · **Commands run:** 3 · **Fixes:** 1 · **Time:** 2.2s
+**Planner:** rules · **Commands run:** 3 · **Fixes:** 1 · **Time:** 1.7s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

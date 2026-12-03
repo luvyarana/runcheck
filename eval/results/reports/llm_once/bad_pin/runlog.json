@@ -1,0 +1,58 @@
+{
+  "src": "eval/cases/bad_pin",
+  "status": "STOPPED",
+  "reason": "failed at step 1 (BAD_PIN)",
+  "seconds": 2.5,
+  "planner": "llm",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from LLM planner)",
+      "plan by gemini-3.5-flash-lite"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from LLM planner)",
+      "plan by gemini-3.5-flash-lite"
+    ]
+  },
+  "fixes": [],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": false,
+      "code": 1,
+      "output": "Collecting pyyaml==6.0.2 (from -r requirements.txt (line 1))\n  Downloading PyYAML-6.0.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (2.1 kB)\nERROR: Could not find a version that satisfies the requirement tabulate==99.0.0 (from versions: 0.3, 0.4.2, 0.4.3, 0.4.4, 0.5, 0.5.1, 0.6, 0.7, 0.7.1, 0.7.2, 0.7.3, 0.7.4, 0.7.5, 0.7.6b0, 0.7.6rc0, 0.7.7, 0.8.0, 0.8.1, 0.8.2, 0.8.3, 0.8.4, 0.8.5, 0.8.6, 0.8.7, 0.8.8, 0.8.9, 0.8.10, 0.9.0, 0.10.0)\nERROR: No matching distribution found for tabulate==99.0.0\n",
+      "diagnosis": {
+        "kind": "BAD_PIN",
+        "detail": "tabulate==99.0.0",
+        "evidence": "ERROR: No matching distribution found for tabulate==99.0.0"
+      },
+      "fix": null
+    }
+  ]
+}

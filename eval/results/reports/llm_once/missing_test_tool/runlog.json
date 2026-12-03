@@ -1,0 +1,68 @@
+{
+  "src": "eval/cases/missing_test_tool",
+  "status": "STOPPED",
+  "reason": "failed at check (MISSING_COMMAND)",
+  "seconds": 1.6,
+  "planner": "llm",
+  "original_plan": {
+    "python": "3.10",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "tests",
+      "cmd": "pytest",
+      "expect": null,
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.10 (from LLM planner)",
+      "plan by gemini-3.5-flash-lite"
+    ]
+  },
+  "final_plan": {
+    "python": "3.10",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "tests",
+      "cmd": "pytest",
+      "expect": null,
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.10 (from LLM planner)",
+      "plan by gemini-3.5-flash-lite"
+    ]
+  },
+  "fixes": [],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": true,
+      "code": 0,
+      "output": "",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "target": "check",
+      "cmd": "pytest",
+      "ok": false,
+      "code": 127,
+      "output": "bash: line 1: pytest: command not found\n",
+      "diagnosis": {
+        "kind": "MISSING_COMMAND",
+        "detail": "pytest",
+        "evidence": "bash: line 1: pytest: command not found"
+      },
+      "fix": null
+    }
+  ]
+}

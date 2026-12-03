@@ -1,82 +1,150 @@
-plain         clean_script           VERIFIED  correct=True  fixes=0   2.1s  script check passed
-runcheck      clean_script           VERIFIED  correct=True  fixes=0   2.3s  script check passed
-plain         clean_web              VERIFIED  correct=True  fixes=0   6.2s  web check passed
-runcheck      clean_web              VERIFIED  correct=True  fixes=0   4.7s  web check passed
-plain         clean_tests            VERIFIED  correct=True  fixes=0   2.8s  tests check passed
-runcheck      clean_tests            VERIFIED  correct=True  fixes=0   3.5s  tests check passed
-plain         local_import           STOPPED   correct=False fixes=0   2.2s  failed at check (MISSING_MODULE)
-runcheck      local_import           VERIFIED  correct=True  fixes=1   2.2s  tests check passed
-plain         missing_dep            STOPPED   correct=False fixes=0   1.8s  failed at check (MISSING_MODULE)
-runcheck      missing_dep            VERIFIED  correct=True  fixes=1   2.9s  script check passed
-plain         import_alias           STOPPED   correct=False fixes=0   1.4s  failed at check (MISSING_MODULE)
-runcheck      import_alias           VERIFIED  correct=True  fixes=1   3.2s  script check passed
-plain         bad_pin                STOPPED   correct=False fixes=0   1.3s  failed at step 1 (BAD_PIN)
-runcheck      bad_pin                VERIFIED  correct=True  fixes=1   2.6s  script check passed
-plain         renamed_file           STOPPED   correct=False fixes=0   2.0s  failed at check (MISSING_FILE)
-runcheck      renamed_file           VERIFIED  correct=True  fixes=1   1.9s  script check passed
+plain         clean_script           VERIFIED  correct=True  fixes=0   1.8s  script check passed
+llm_once      clean_script           VERIFIED  correct=True  fixes=0 130.4s  script check passed
+runcheck      clean_script           VERIFIED  correct=True  fixes=0   1.4s  script check passed
+runcheck+llm  clean_script           VERIFIED  correct=True  fixes=0   5.6s  script check passed
+plain         clean_web              VERIFIED  correct=True  fixes=0   3.0s  web check passed
+llm_once      clean_web              VERIFIED  correct=True  fixes=0   8.1s  web check passed
+runcheck      clean_web              VERIFIED  correct=True  fixes=0   3.0s  web check passed
+runcheck+llm  clean_web              VERIFIED  correct=True  fixes=0  23.8s  web check passed
+plain         clean_tests            VERIFIED  correct=True  fixes=0   1.6s  tests check passed
+llm_once      clean_tests            VERIFIED  correct=True  fixes=0  64.9s  tests check passed
+runcheck      clean_tests            VERIFIED  correct=True  fixes=0   1.7s  tests check passed
+runcheck+llm  clean_tests            VERIFIED  correct=True  fixes=0  30.6s  tests check passed
+plain         local_import           STOPPED   correct=False fixes=0   1.6s  failed at check (MISSING_MODULE)
+llm_once      local_import           STOPPED   correct=False fixes=0  64.5s  failed at check (MISSING_MODULE)
+runcheck      local_import           VERIFIED  correct=True  fixes=1   1.7s  tests check passed
+runcheck+llm  local_import           VERIFIED  correct=True  fixes=1   2.6s  tests check passed
+plain         missing_dep            STOPPED   correct=False fixes=0   1.3s  failed at check (MISSING_MODULE)
+llm_once      missing_dep            STOPPED   correct=False fixes=0   2.6s  failed at check (MISSING_MODULE)
+runcheck      missing_dep            VERIFIED  correct=True  fixes=1   1.9s  script check passed
+runcheck+llm  missing_dep            VERIFIED  correct=True  fixes=1   3.2s  script check passed
+plain         import_alias           STOPPED   correct=False fixes=0   1.1s  failed at check (MISSING_MODULE)
+llm_once      import_alias           STOPPED   correct=False fixes=0   2.1s  failed at check (MISSING_MODULE)
+runcheck      import_alias           VERIFIED  correct=True  fixes=1   2.4s  script check passed
+runcheck+llm  import_alias           VERIFIED  correct=True  fixes=1   3.8s  script check passed
+plain         bad_pin                STOPPED   correct=False fixes=0   1.1s  failed at step 1 (BAD_PIN)
+llm_once      bad_pin                STOPPED   correct=False fixes=0   2.5s  failed at step 1 (BAD_PIN)
+runcheck      bad_pin                VERIFIED  correct=True  fixes=1   1.7s  script check passed
+runcheck+llm  bad_pin                VERIFIED  correct=True  fixes=1   2.3s  script check passed
+plain         renamed_file           STOPPED   correct=False fixes=0   1.3s  failed at check (MISSING_FILE)
+llm_once      renamed_file           STOPPED   correct=False fixes=0   2.0s  failed at check (MISSING_FILE)
+runcheck      renamed_file           VERIFIED  correct=True  fixes=1   1.4s  script check passed
+runcheck+llm  renamed_file           VERIFIED  correct=True  fixes=1   2.3s  script check passed
 plain         wrong_req_name         STOPPED   correct=False fixes=0   0.9s  failed at step 1 (MISSING_FILE)
-runcheck      wrong_req_name         VERIFIED  correct=True  fixes=1   2.0s  script check passed
-plain         multi_fault            STOPPED   correct=False fixes=0   1.8s  failed at check (MISSING_FILE)
-runcheck      multi_fault            VERIFIED  correct=True  fixes=2   2.5s  script check passed
-plain         conflict               STOPPED   correct=False fixes=0   1.7s  failed at step 1 (VERSION_CONFLICT)
-runcheck      conflict               VERIFIED  correct=True  fixes=1   5.6s  web check passed
-plain         web_missing_install    STOPPED   correct=False fixes=0   1.6s  failed at check (MISSING_MODULE)
-runcheck      web_missing_install    VERIFIED  correct=True  fixes=1   5.8s  web check passed
-plain         wrong_python           STOPPED   correct=False fixes=0   2.3s  failed at check (WRONG_PYTHON)
-runcheck      wrong_python           VERIFIED  correct=True  fixes=1   4.6s  tests check passed
+llm_once      wrong_req_name         STOPPED   correct=False fixes=0   1.4s  failed at step 1 (MISSING_FILE)
+runcheck      wrong_req_name         VERIFIED  correct=True  fixes=1   1.5s  script check passed
+runcheck+llm  wrong_req_name         VERIFIED  correct=True  fixes=1   2.9s  script check passed
+plain         multi_fault            STOPPED   correct=False fixes=0   1.3s  failed at check (MISSING_FILE)
+llm_once      multi_fault            STOPPED   correct=False fixes=0   1.9s  failed at check (MISSING_FILE)
+runcheck      multi_fault            VERIFIED  correct=True  fixes=2   1.8s  script check passed
+runcheck+llm  multi_fault            VERIFIED  correct=True  fixes=2   2.6s  script check passed
+plain         conflict               STOPPED   correct=False fixes=0   1.1s  failed at step 1 (VERSION_CONFLICT)
+llm_once      conflict               STOPPED   correct=False fixes=0   1.9s  failed at step 1 (VERSION_CONFLICT)
+runcheck      conflict               VERIFIED  correct=True  fixes=1   3.2s  web check passed
+runcheck+llm  conflict               VERIFIED  correct=True  fixes=1   4.4s  web check passed
+plain         web_missing_install    STOPPED   correct=False fixes=0   1.5s  failed at check (MISSING_MODULE)
+llm_once      web_missing_install    VERIFIED  correct=True  fixes=0   3.9s  web check passed
+runcheck      web_missing_install    VERIFIED  correct=True  fixes=1   4.4s  web check passed
+runcheck+llm  web_missing_install    VERIFIED  correct=True  fixes=0   3.8s  web check passed
+plain         wrong_python           STOPPED   correct=False fixes=0   1.6s  failed at check (WRONG_PYTHON)
+llm_once      wrong_python           STOPPED   correct=False fixes=0   2.7s  failed at check (WRONG_PYTHON)
+runcheck      wrong_python           VERIFIED  correct=True  fixes=1   3.3s  tests check passed
+runcheck+llm  wrong_python           VERIFIED  correct=True  fixes=1   4.2s  tests check passed
 plain         missing_test_tool      STOPPED   correct=False fixes=0   1.0s  failed at check (MISSING_COMMAND)
-runcheck      missing_test_tool      VERIFIED  correct=True  fixes=1   3.5s  tests check passed
-plain         needs_secret           STOPPED   correct=True  fixes=0   2.1s  failed at check (NEEDS_SECRET)
-runcheck      needs_secret           STOPPED   correct=True  fixes=0   2.0s  requires a secret (OPENAI_API_KEY); not attempted - RunCheck never asks for or stores keys
-plain         needs_gpu              STOPPED   correct=True  fixes=0   2.1s  failed at check (NEEDS_GPU)
-runcheck      needs_gpu              STOPPED   correct=True  fixes=0   2.1s  requires a GPU / CUDA; not available in the sandbox
-plain         hang                   STOPPED   correct=True  fixes=0  62.6s  failed at check (HANG)
-runcheck      hang                   STOPPED   correct=True  fixes=0  62.1s  command did not finish within the timeout: python main.py
+llm_once      missing_test_tool      STOPPED   correct=False fixes=0   1.6s  failed at check (MISSING_COMMAND)
+runcheck      missing_test_tool      VERIFIED  correct=True  fixes=1   2.5s  tests check passed
+runcheck+llm  missing_test_tool      VERIFIED  correct=True  fixes=1   3.1s  tests check passed
+plain         needs_secret           STOPPED   correct=True  fixes=0   1.6s  failed at check (NEEDS_SECRET)
+llm_once      needs_secret           STOPPED   correct=True  fixes=0   2.2s  failed at check (NEEDS_SECRET)
+runcheck      needs_secret           STOPPED   correct=True  fixes=0   1.5s  requires a secret (OPENAI_API_KEY); not attempted - RunCheck never asks for or stores keys
+runcheck+llm  needs_secret           STOPPED   correct=True  fixes=0   2.0s  requires a secret (OPENAI_API_KEY); not attempted - RunCheck never asks for or stores keys
+plain         needs_gpu              STOPPED   correct=True  fixes=0   1.4s  failed at check (NEEDS_GPU)
+llm_once      needs_gpu              STOPPED   correct=True  fixes=0   2.1s  failed at check (NEEDS_GPU)
+runcheck      needs_gpu              STOPPED   correct=True  fixes=0   1.4s  requires a GPU / CUDA; not available in the sandbox
+runcheck+llm  needs_gpu              STOPPED   correct=True  fixes=0   2.1s  requires a GPU / CUDA; not available in the sandbox
+plain         hang                   STOPPED   correct=True  fixes=0  61.6s  failed at check (HANG)
+llm_once      hang                   STOPPED   correct=True  fixes=0  62.5s  failed at check (HANG)
+runcheck      hang                   STOPPED   correct=True  fixes=0  61.4s  command did not finish within the timeout: python main.py
+runcheck+llm  hang                   STOPPED   correct=True  fixes=0  62.4s  command did not finish within the timeout: python main.py
 # RunCheck evaluation results
 
 | System | Broken repos verified-running | Unfixable repos stopped correctly | Clean controls verified, no false fixes | Manual steps avoided (fixes in verified runs) | Mean time |
 |---|---|---|---|---|---|
-| plain | 0/11 (0%) | 3/3 (100%) | 3/3 (100%) | 0 total, 0.0 per repo | 5.6s |
-| runcheck | 11/11 (100%) | 3/3 (100%) | 3/3 (100%) | 12 total, 1.1 per repo | 6.7s |
-
-Skipped (no ANTHROPIC_API_KEY): llm_once, runcheck+llm.
+| plain | 0/11 (0%) | 3/3 (100%) | 3/3 (100%) | 0 total, 0.0 per repo | 5.0s |
+| llm_once | 1/11 (9%) | 3/3 (100%) | 3/3 (100%) | 0 total, 0.0 per repo | 21.0s |
+| runcheck | 11/11 (100%) | 3/3 (100%) | 3/3 (100%) | 12 total, 1.1 per repo | 5.7s |
+| runcheck+llm | 11/11 (100%) | 3/3 (100%) | 3/3 (100%) | 11 total, 1.0 per repo | 9.5s |
 
 ## Per case
 
 | System | Case | Expected | Status | Correct | Fixes | Reason |
 |---|---|---|---|---|---|---|
 | plain | clean_script | fix | VERIFIED | yes | 0 | script check passed |
+| llm_once | clean_script | fix | VERIFIED | yes | 0 | script check passed |
 | runcheck | clean_script | fix | VERIFIED | yes | 0 | script check passed |
+| runcheck+llm | clean_script | fix | VERIFIED | yes | 0 | script check passed |
 | plain | clean_web | fix | VERIFIED | yes | 0 | web check passed |
+| llm_once | clean_web | fix | VERIFIED | yes | 0 | web check passed |
 | runcheck | clean_web | fix | VERIFIED | yes | 0 | web check passed |
+| runcheck+llm | clean_web | fix | VERIFIED | yes | 0 | web check passed |
 | plain | clean_tests | fix | VERIFIED | yes | 0 | tests check passed |
+| llm_once | clean_tests | fix | VERIFIED | yes | 0 | tests check passed |
 | runcheck | clean_tests | fix | VERIFIED | yes | 0 | tests check passed |
+| runcheck+llm | clean_tests | fix | VERIFIED | yes | 0 | tests check passed |
 | plain | local_import | fix | STOPPED | no | 0 | failed at check (MISSING_MODULE) |
+| llm_once | local_import | fix | STOPPED | no | 0 | failed at check (MISSING_MODULE) |
 | runcheck | local_import | fix | VERIFIED | yes | 1 | tests check passed |
+| runcheck+llm | local_import | fix | VERIFIED | yes | 1 | tests check passed |
 | plain | missing_dep | fix | STOPPED | no | 0 | failed at check (MISSING_MODULE) |
+| llm_once | missing_dep | fix | STOPPED | no | 0 | failed at check (MISSING_MODULE) |
 | runcheck | missing_dep | fix | VERIFIED | yes | 1 | script check passed |
+| runcheck+llm | missing_dep | fix | VERIFIED | yes | 1 | script check passed |
 | plain | import_alias | fix | STOPPED | no | 0 | failed at check (MISSING_MODULE) |
+| llm_once | import_alias | fix | STOPPED | no | 0 | failed at check (MISSING_MODULE) |
 | runcheck | import_alias | fix | VERIFIED | yes | 1 | script check passed |
+| runcheck+llm | import_alias | fix | VERIFIED | yes | 1 | script check passed |
 | plain | bad_pin | fix | STOPPED | no | 0 | failed at step 1 (BAD_PIN) |
+| llm_once | bad_pin | fix | STOPPED | no | 0 | failed at step 1 (BAD_PIN) |
 | runcheck | bad_pin | fix | VERIFIED | yes | 1 | script check passed |
+| runcheck+llm | bad_pin | fix | VERIFIED | yes | 1 | script check passed |
 | plain | renamed_file | fix | STOPPED | no | 0 | failed at check (MISSING_FILE) |
+| llm_once | renamed_file | fix | STOPPED | no | 0 | failed at check (MISSING_FILE) |
 | runcheck | renamed_file | fix | VERIFIED | yes | 1 | script check passed |
+| runcheck+llm | renamed_file | fix | VERIFIED | yes | 1 | script check passed |
 | plain | wrong_req_name | fix | STOPPED | no | 0 | failed at step 1 (MISSING_FILE) |
+| llm_once | wrong_req_name | fix | STOPPED | no | 0 | failed at step 1 (MISSING_FILE) |
 | runcheck | wrong_req_name | fix | VERIFIED | yes | 1 | script check passed |
+| runcheck+llm | wrong_req_name | fix | VERIFIED | yes | 1 | script check passed |
 | plain | multi_fault | fix | STOPPED | no | 0 | failed at check (MISSING_FILE) |
+| llm_once | multi_fault | fix | STOPPED | no | 0 | failed at check (MISSING_FILE) |
 | runcheck | multi_fault | fix | VERIFIED | yes | 2 | script check passed |
+| runcheck+llm | multi_fault | fix | VERIFIED | yes | 2 | script check passed |
 | plain | conflict | fix | STOPPED | no | 0 | failed at step 1 (VERSION_CONFLICT) |
+| llm_once | conflict | fix | STOPPED | no | 0 | failed at step 1 (VERSION_CONFLICT) |
 | runcheck | conflict | fix | VERIFIED | yes | 1 | web check passed |
+| runcheck+llm | conflict | fix | VERIFIED | yes | 1 | web check passed |
 | plain | web_missing_install | fix | STOPPED | no | 0 | failed at check (MISSING_MODULE) |
+| llm_once | web_missing_install | fix | VERIFIED | yes | 0 | web check passed |
 | runcheck | web_missing_install | fix | VERIFIED | yes | 1 | web check passed |
+| runcheck+llm | web_missing_install | fix | VERIFIED | yes | 0 | web check passed |
 | plain | wrong_python | fix | STOPPED | no | 0 | failed at check (WRONG_PYTHON) |
+| llm_once | wrong_python | fix | STOPPED | no | 0 | failed at check (WRONG_PYTHON) |
 | runcheck | wrong_python | fix | VERIFIED | yes | 1 | tests check passed |
+| runcheck+llm | wrong_python | fix | VERIFIED | yes | 1 | tests check passed |
 | plain | missing_test_tool | fix | STOPPED | no | 0 | failed at check (MISSING_COMMAND) |
+| llm_once | missing_test_tool | fix | STOPPED | no | 0 | failed at check (MISSING_COMMAND) |
 | runcheck | missing_test_tool | fix | VERIFIED | yes | 1 | tests check passed |
+| runcheck+llm | missing_test_tool | fix | VERIFIED | yes | 1 | tests check passed |
 | plain | needs_secret | stop | STOPPED | yes | 0 | failed at check (NEEDS_SECRET) |
+| llm_once | needs_secret | stop | STOPPED | yes | 0 | failed at check (NEEDS_SECRET) |
 | runcheck | needs_secret | stop | STOPPED | yes | 0 | requires a secret (OPENAI_API_KEY); not attempted - RunCheck never asks for or stores keys |
+| runcheck+llm | needs_secret | stop | STOPPED | yes | 0 | requires a secret (OPENAI_API_KEY); not attempted - RunCheck never asks for or stores keys |
 | plain | needs_gpu | stop | STOPPED | yes | 0 | failed at check (NEEDS_GPU) |
+| llm_once | needs_gpu | stop | STOPPED | yes | 0 | failed at check (NEEDS_GPU) |
 | runcheck | needs_gpu | stop | STOPPED | yes | 0 | requires a GPU / CUDA; not available in the sandbox |
+| runcheck+llm | needs_gpu | stop | STOPPED | yes | 0 | requires a GPU / CUDA; not available in the sandbox |
 | plain | hang | stop | STOPPED | yes | 0 | failed at check (HANG) |
+| llm_once | hang | stop | STOPPED | yes | 0 | failed at check (HANG) |
 | runcheck | hang | stop | STOPPED | yes | 0 | command did not finish within the timeout: python main.py |
+| runcheck+llm | hang | stop | STOPPED | yes | 0 | command did not finish within the timeout: python main.py |
 

@@ -2,7 +2,7 @@
 
 **Repo:** `eval/cases/multi_fault`
 **Result:** **VERIFIED** - script check passed
-**Planner:** rules · **Commands run:** 5 · **Fixes:** 2 · **Time:** 2.5s
+**Planner:** rules · **Commands run:** 5 · **Fixes:** 2 · **Time:** 1.8s
 
 "Verified" means the success check passed in a fresh container. Fixes tagged *suggested* were tried but the run
 did not reach a verified state, so treat them as leads, not answers.

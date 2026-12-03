@@ -1,0 +1,106 @@
+{
+  "src": "eval/cases/missing_dep",
+  "status": "VERIFIED",
+  "reason": "script check passed",
+  "seconds": 3.2,
+  "planner": "llm",
+  "original_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from LLM planner)",
+      "plan by gemini-3.5-flash-lite"
+    ]
+  },
+  "final_plan": {
+    "python": "3.11",
+    "steps": [
+      "pip install -r requirements.txt"
+    ],
+    "check": {
+      "type": "script",
+      "cmd": "python main.py",
+      "expect": "TOTAL 9 words",
+      "port": null,
+      "path": "/"
+    },
+    "notes": [
+      "Python 3.11 (from LLM planner)",
+      "plan by gemini-3.5-flash-lite"
+    ]
+  },
+  "fixes": [
+    {
+      "key": [
+        "install",
+        "tabulate"
+      ],
+      "description": "Install missing package `tabulate` and add it to requirements.txt",
+      "commands": [
+        "pip install tabulate"
+      ],
+      "edits": {
+        "requirements.txt": "pyyaml==6.0.2\ntabulate\n"
+      },
+      "replace": null,
+      "add_step": null,
+      "python": null,
+      "status": "verified"
+    }
+  ],
+  "events": [
+    {
+      "n": 1,
+      "target": "step 1",
+      "cmd": "pip install -r requirements.txt",
+      "ok": true,
+      "code": 0,
+      "output": "Collecting pyyaml==6.0.2 (from -r requirements.txt (line 1))\n  Downloading PyYAML-6.0.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (2.1 kB)\nDownloading PyYAML-6.0.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (736 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 736.8/736.8 kB 7.5 MB/s eta 0:00:00\nInstalling collected packages: pyyaml\nSuccessfully installed pyyaml-6.0.2\n",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "target": "check",
+      "cmd": "python main.py",
+      "ok": false,
+      "code": 1,
+      "output": "Traceback (most recent call last):\n  File \"/work/main.py\", line 2, in <module>\n    from tabulate import tabulate\nModuleNotFoundError: No module named 'tabulate'\n",
+      "diagnosis": {
+        "kind": "MISSING_MODULE",
+        "detail": "tabulate",
+        "evidence": "ModuleNotFoundError: No module named 'tabulate'"
+      },
+      "fix": "Install missing package `tabulate` and add it to requirements.txt"
+    },
+    {
+      "n": 3,
+      "target": "fix",
+      "cmd": "pip install tabulate",
+      "ok": true,
+      "code": 0,
+      "output": "Collecting tabulate\n  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 40.8/40.8 kB 1.7 MB/s eta 0:00:00\nDownloading tabulate-0.10.0-py3-none-any.whl (39 kB)\nInstalling collected packages: tabulate\nSuccessfully installed tabulate-0.10.0\n",
+      "diagnosis": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "target": "check",
+      "cmd": "python main.py",
+      "ok": true,
+      "code": 0,
+      "output": "sentence               words\n-------------------  -------\nthe quick brown fox        4\njumps over                 2\nthe lazy dog               3\nTOTAL 9 words\n",
+      "diagnosis": null,
+      "fix": null
+    }
+  ]
+}

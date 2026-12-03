@@ -2,7 +2,7 @@
   "src": "eval/cases/conflict",
   "status": "STOPPED",
   "reason": "failed at step 1 (VERSION_CONFLICT)",
-  "seconds": 1.7,
+  "seconds": 1.1,
   "planner": "rules",
   "original_plan": {
     "python": "3.11",
