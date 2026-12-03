@@ -169,4 +169,4 @@ After the evaluation we audited the whole repo (`docs/AUDIT.md`). It found 13 is
 | Luvya | Agent core | `agent.py`, `readme.py`, `diagnose.py`, `llm.py`, architecture diagram |
 | Geetansh | Sandbox and tools | `sandbox.py`, `tools.py`, denylist, Docker tests |
 | Vikas | Repair and verification | `repair.py`, `checks.py`, `report.py`, `cli.py`, README |
-| Ravi | Evaluation and docs | `eval/`, this report; real-repo runs, interviews and demo video still to do |
+| Ravi | Evaluation and docs | `eval/`, real-repo runs, this report; user interviews (`docs/INTERVIEW_GUIDE.md`) |
