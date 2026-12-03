@@ -66,6 +66,8 @@ def run(src: str, *, use_llm=False, max_steps=30, max_seconds=1200, cmd_timeout=
     for k, v in (overrides or {}).items():
         if v is not None:
             setattr(plan.check if k in ("type", "cmd", "expect", "port", "path") else plan, k, v)
+    if plan.check.type == "web" and not plan.check.port:  # e.g. --check web on a repo planned as a script
+        plan.check.port = rules.port_for(plan.check.cmd, work)
     original = copy.deepcopy(plan)
     log("plan", planner, plan)
 

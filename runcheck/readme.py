@@ -112,6 +112,12 @@ def web_port(cmd: str, code: str) -> int:
     return 8000 if re.search(r"uvicorn|gunicorn|FastAPI|runserver", cmd + code) else 5000
 
 
+def port_for(cmd: str, root: str) -> int:
+    """Web port for a server command, reading the script it runs (or app.py) for `port=`."""
+    script = re.search(r"python3?\s+(\S+\.py)", cmd)
+    return web_port(cmd, read_file(root, script.group(1) if script else "app.py"))
+
+
 def server_cmd(cmd: str) -> str:
     """Make sure a web server listens on all interfaces inside the container."""
     if re.search(r"flask\s+run", cmd) and "--host" not in cmd:

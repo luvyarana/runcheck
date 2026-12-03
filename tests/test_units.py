@@ -375,3 +375,9 @@ def test_path_fix_replaces_whole_names_only():
 ])
 def test_expected_output_needs_an_explicit_phrase(text, expect):
     assert readme.expected_output(text) == expect
+
+
+def test_port_for_reads_the_script(tmp_path):
+    (tmp_path / "server.py").write_text("app.run(host='0.0.0.0', port=7000)")
+    assert readme.port_for("python server.py", str(tmp_path)) == 7000
+    assert readme.port_for("uvicorn api:app", str(tmp_path)) == 8000
