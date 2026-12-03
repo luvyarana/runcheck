@@ -59,7 +59,7 @@ def run(src: str, *, use_llm=False, max_steps=30, max_seconds=1200, cmd_timeout=
     t0 = time.monotonic()
     tmp = tempfile.mkdtemp(prefix="runcheck-")
     pristine = clone_repo(src, os.path.join(tmp, "original"))
-    work = shutil.copytree(pristine, os.path.join(tmp, "work"))
+    work = shutil.copytree(pristine, os.path.join(tmp, "work"), symlinks=True)
 
     plan, planner, readme_name = make_plan(work, use_llm)
     for k, v in (overrides or {}).items():

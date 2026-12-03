@@ -322,3 +322,17 @@ def test_llm_server_step_is_not_run_as_setup(monkeypatch, tmp_path):
     p = llm.plan("```bash\npip install -r requirements.txt\npython app.py\n```", ["app.py", "requirements.txt"], str(tmp_path))
     assert p.steps == ["pip install -r requirements.txt"] and (p.check.type, p.check.cmd) == ("web", "python app.py")
     llm.gemini_models.cache_clear()
+
+
+# --- audit fixes (2026-12-03) ---------------------------------------------------------
+def test_symlink_to_a_host_file_is_not_copied(tmp_path):
+    secret = tmp_path / "host_secret.txt"
+    secret.write_text("TOP SECRET")
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "main.py").write_text("print(1)")
+    (repo / "notes.txt").symlink_to(secret)            # points outside the repo: must go
+    (repo / "alias.py").symlink_to("main.py")           # relative, points inside: may stay
+    out = clone_repo(str(repo), str(tmp_path / "copy"))
+    assert not (tmp_path / "copy" / "notes.txt").exists()
+    assert (tmp_path / "copy" / "alias.py").is_symlink()

@@ -30,14 +30,27 @@ REPO_URL = re.compile(r"^https://(github\.com|gitlab\.com|bitbucket\.org)/[\w.-]
 def clone_repo(src: str, dest: str) -> str:
     """Copy a local repo or shallow-clone a public https Git URL into dest. Returns dest."""
     if os.path.isdir(src):
-        shutil.copytree(src, dest, ignore=shutil.ignore_patterns(*SKIP_DIRS))
-        return dest
-    if not REPO_URL.match(src):
+        shutil.copytree(src, dest, symlinks=True, ignore=shutil.ignore_patterns(*SKIP_DIRS))
+    elif REPO_URL.match(src):
+        subprocess.run(["git", "clone", "--depth", "1", "--quiet", src, dest], check=True, timeout=300,
+                       env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        shutil.rmtree(os.path.join(dest, ".git"), ignore_errors=True)
+    else:
         raise ValueError(f"not a local directory or a public GitHub/GitLab/Bitbucket https URL: {src}")
-    subprocess.run(["git", "clone", "--depth", "1", "--quiet", src, dest], check=True, timeout=300,
-                   env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
-    shutil.rmtree(os.path.join(dest, ".git"), ignore_errors=True)
+    drop_outside_links(dest)
     return dest
+
+
+def drop_outside_links(root: str) -> list[str]:
+    """Delete symlinks that point outside root, so a repo cannot pull host files (e.g. ~/.ssh) into the sandbox."""
+    base, dropped = Path(root).resolve(), []
+    for dirpath, dirnames, filenames in os.walk(root):
+        for name in dirnames + filenames:
+            path = Path(dirpath) / name
+            if path.is_symlink() and not path.resolve().is_relative_to(base):
+                path.unlink()
+                dropped.append(str(path.relative_to(root)))
+    return dropped
 
 
 def list_files(root: str, limit: int = 2000) -> list[str]:
