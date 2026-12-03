@@ -103,7 +103,7 @@ The eval builds 17 controlled cases (`eval/fault_injector.py`), runs RunCheck an
 - [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
 - [Tracker](docs/TRACKER.md)
 - [Walkthrough](docs/WALKTHROUGH.md)
-- [Report](docs/REPORT.md)
+- [Report](docs/REPORT.md) ([PDF, 5 pages](docs/REPORT.pdf))
 - [Interview guide](docs/INTERVIEW_GUIDE.md)
 - [Code audit](docs/AUDIT.md)
 
