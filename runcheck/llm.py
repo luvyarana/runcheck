@@ -160,7 +160,16 @@ def plan(readme: str, files: list[str], root: str) -> Plan | None:
         f"<untrusted_readme>\n{readme[:30000]}\n</untrusted_readme>\n"
         f"<files>\n{chr(10).join(files[:400])}\n</files>"
     )
-    if not data or not isinstance(data.get("check"), dict):
+    try:
+        return _plan_from(data, readme, files, root)
+    except (TypeError, ValueError, AttributeError, KeyError) as e:  # model output is untrusted input
+        global last_error
+        last_error = f"LLM plan was malformed ({type(e).__name__}); using rules"
+        return None
+
+
+def _plan_from(data, readme: str, files: list[str], root: str) -> Plan | None:
+    if not isinstance(data, dict) or not isinstance(data.get("check"), dict) or not isinstance(data.get("steps", []), list):
         return None
     ok = lambda c: isinstance(c, str) and c.strip() and head(c) in KNOWN_HEADS and kind(c) != "env"
     readme_words = " ".join(readme.split())

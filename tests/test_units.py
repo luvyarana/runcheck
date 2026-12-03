@@ -336,3 +336,24 @@ def test_symlink_to_a_host_file_is_not_copied(tmp_path):
     out = clone_repo(str(repo), str(tmp_path / "copy"))
     assert not (tmp_path / "copy" / "notes.txt").exists()
     assert (tmp_path / "copy" / "alias.py").is_symlink()
+
+
+@pytest.mark.parametrize("bad", [
+    '{"python": "3.11", "steps": [], "check": {"type": "web", "cmd": "uvicorn app:app", "port": "8000 (default)"}}',
+    '{"python": "3.11", "steps": "pip install x", "check": {"type": "script", "cmd": "uvicorn app:app"}}',
+    '{"python": 3.11, "steps": [], "check": {"type": "script", "cmd": "uvicorn app:app", "expect": 5}}',
+])
+def test_malformed_llm_plan_falls_back_to_rules(monkeypatch, tmp_path, bad):
+    from types import SimpleNamespace
+    from runcheck import llm
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setenv("RUNCHECK_GEMINI_MODEL", "gemini-test")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("RUNCHECK_PROVIDER", raising=False)
+    llm.gemini_models.cache_clear()
+    monkeypatch.setattr(llm, "_working", 0)
+    fake = SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kw: SimpleNamespace(text=bad)))
+    monkeypatch.setattr(llm, "_gemini_client", lambda: fake)
+    p = llm.plan("```bash\nuvicorn app:app\n```", ["app.py"], str(tmp_path))  # must not raise
+    assert p is None or p.check.cmd.startswith("uvicorn")
+    llm.gemini_models.cache_clear()
