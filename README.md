@@ -80,7 +80,7 @@ Useful flags: `--check script|web|tests`, `--cmd`, `--expect TEXT`, `--port`, `-
 
 ## Safety
 
-- Container: `--cap-drop ALL`, `no-new-privileges`, `--cpus 1`, `--memory 1g`, `--pids-limit 256`, `--init`, no volume mounts. The repo is copied in from a disposable clone.
+- Container: `--cap-drop ALL`, `no-new-privileges`, `--cpus 1`, `--memory 1g`, `--pids-limit 256`, `--init`, no volume mounts. The repo is copied in from a disposable clone. Symlinks that point outside the repo are deleted before anything is copied, so a repo cannot pull your files (e.g. `~/.ssh`) into the container.
 - Every command runs under a timeout and passes a denylist first (`sudo`, destructive `rm -rf`, `curl … | sh`, `mkfs`/`dd`, fork bombs, nested `docker`).
 - Step budget and time budget per run.
 - README text is data. The LLM never runs commands: its plan is filtered through the same command whitelist as the rule planner, and it can only pick a diagnosis from a fixed list. RunCheck never asks for or stores secrets.
@@ -105,6 +105,7 @@ The eval builds 17 controlled cases (`eval/fault_injector.py`), runs RunCheck an
 - [Walkthrough](docs/WALKTHROUGH.md)
 - [Report](docs/REPORT.md)
 - [Interview guide](docs/INTERVIEW_GUIDE.md)
+- [Code audit](docs/AUDIT.md)
 
 ## Team
 

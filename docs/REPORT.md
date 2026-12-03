@@ -37,6 +37,7 @@ The LLM's job is narrow: read messy READMEs and name unfamiliar errors. That is 
 | Control | How |
 |---|---|
 | Isolation | Container with `--cap-drop ALL`, `no-new-privileges`, `--init`, no volume mounts; the repo is copied in from a temporary clone |
+| Host files | Symlinks pointing outside the repo are deleted right after cloning (found in the audit: a repo link to `~/.ssh/id_rsa` would otherwise be copied into the container) |
 | Resources | `--cpus 1`, `--memory 1g`, `--pids-limit 256`, per-command `timeout -s KILL`, step budget (30) and time budget (20 min) |
 | Denylist | `sudo`, destructive `rm -rf`, `curl \| sh`, `mkfs`/`dd`, fork bombs, nested `docker` |
 | Untrusted input | README and command output are wrapped as untrusted data in prompts; LLM output is validated against a whitelist and a fixed category list |
@@ -157,7 +158,11 @@ Running the LLM systems turned up three problems. Each one made RunCheck **worse
 - **Hangs** cost a full command timeout before RunCheck stops.
 - **LLM results are one model on the free tier.** All LLM calls were answered by `gemini-3.5-flash-lite`, because newer models were overloaded; results vary between runs (§3.2). The Claude path was not run.
 
-## 6. Work split
+## 6. Code audit
+
+After the evaluation we audited the whole repo (`docs/AUDIT.md`). It found 13 issues, all reproduced and all fixed with tests: 3 must-fix (a symlink could copy host files such as SSH keys into the sandbox; non-UTF-8 program output crashed the run; a malformed LLM reply crashed the run), 7 should-fix (including a path correction that corrupted other file names in the patch, a false OUTPUT_MISMATCH from the word "outputs", and the real-repo table marking successful runs as incorrect), and 3 small clean-ups. The evaluation was re-run afterwards (§3).
+
+## 7. Work split
 
 | Member | Owned | Delivered |
 |---|---|---|
