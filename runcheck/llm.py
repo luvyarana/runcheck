@@ -193,6 +193,10 @@ def plan(readme: str, files: list[str], root: str) -> Plan | None:
         check = Check("script", c["cmd"], expect=expect if expect and expect in readme else None)
     if check.type != "web" and infer_check(check.cmd, readme, root, files).type == "web":
         check = infer_check(check.cmd, readme, root, files)
+    # The check runs the project; a setup step that repeats it or starts a server would never finish.
+    same = lambda a, b: " ".join(a.split()) == " ".join(b.split())
+    steps = [st for st in steps if not same(st, c["cmd"]) and not same(st, check.cmd)
+             and not (kind(st) == "run" and infer_check(st, readme, root, files).type == "web")]
     return Plan(py, steps, check, notes)
 
 
