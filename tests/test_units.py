@@ -302,3 +302,23 @@ def test_llm_cannot_add_steps_outside_the_readme(monkeypatch, tmp_path):
     assert p.steps == ["pip install fastapi", "pip install -r requirements.txt"]
     assert any("dropped" in n and "pip install -e ." in n for n in p.notes)
     llm.gemini_models.cache_clear()
+
+
+def test_llm_server_step_is_not_run_as_setup(monkeypatch, tmp_path):
+    """Seen in the eval: the model listed `python app.py` as a setup step and as the check; the step never exits."""
+    from types import SimpleNamespace
+    from runcheck import llm
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setenv("RUNCHECK_GEMINI_MODEL", "gemini-test")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("RUNCHECK_PROVIDER", raising=False)
+    llm.gemini_models.cache_clear()
+    monkeypatch.setattr(llm, "_working", 0)
+    (tmp_path / "app.py").write_text("from flask import Flask\napp = Flask(__name__)\napp.run(host='0.0.0.0', port=5000)\n")
+    text = ('{"python": "3.11", "steps": ["pip install -r requirements.txt", "python app.py"], '
+            '"check": {"type": "web", "cmd": "python app.py", "port": 5000, "path": "/health"}}')
+    fake = SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kw: SimpleNamespace(text=text)))
+    monkeypatch.setattr(llm, "_gemini_client", lambda: fake)
+    p = llm.plan("```bash\npip install -r requirements.txt\npython app.py\n```", ["app.py", "requirements.txt"], str(tmp_path))
+    assert p.steps == ["pip install -r requirements.txt"] and (p.check.type, p.check.cmd) == ("web", "python app.py")
+    llm.gemini_models.cache_clear()
