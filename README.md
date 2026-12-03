@@ -110,4 +110,4 @@ The eval builds 17 controlled cases (`eval/fault_injector.py`), runs RunCheck an
 
 ## Team
 
-Luvya (agent core), Geetansh (sandbox and tools), Vikas (repair and verification), Ravi (evaluation and docs).
+**Avengers Doomsday:** Luvya (agent core), Geetansh (sandbox and tools), Vikas (repair and verification), Ravi (evaluation and docs).
