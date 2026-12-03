@@ -5,3 +5,4 @@
 __pycache__/
 eval/cases/
 runcheck-out/
+*.zip
