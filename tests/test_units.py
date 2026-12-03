@@ -392,3 +392,71 @@ def test_cli_reports_bad_source_without_traceback(monkeypatch, capsys, tmp_path)
     assert cli.main([str(tmp_path / "does-not-exist")]) == 2
     assert "not a local directory" in capsys.readouterr().err
     assert not any(tmp_path.glob("runcheck-*"))   # temp folder cleaned up
+
+
+class FakeSandbox:
+    """Stands in for Docker: `script(cmd, n)` decides each command's Result."""
+    script = staticmethod(lambda cmd, n: Result(cmd, 0, ""))
+
+    def __init__(self, **kw):
+        self.n = 0
+
+    def start(self, repo):
+        return self
+
+    def restart(self, repo, python):
+        return self
+
+    def put_file(self, *a):
+        pass
+
+    def stop(self):
+        pass
+
+    def exec(self, cmd, timeout=None):
+        self.n += 1
+        return FakeSandbox.script(cmd, self.n)
+
+
+@pytest.fixture
+def fake_agent(monkeypatch, tmp_path):
+    from runcheck import agent
+    monkeypatch.setattr(agent, "Sandbox", FakeSandbox)
+    monkeypatch.setattr(repair, "pypi_info", lambda p: {"releases": {}})
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "README.md").write_text("```bash\npython main.py\n```\n")
+    (repo / "main.py").write_text("")
+    return agent, str(repo)
+
+
+def test_agent_stops_when_the_same_error_survives_its_fix(fake_agent):
+    agent, repo = fake_agent
+    FakeSandbox.script = staticmethod(lambda cmd, n: Result(cmd, 0, "") if cmd.startswith("pip")
+                                      else Result(cmd, 1, "ModuleNotFoundError: No module named 'tabulate'"))
+    r = agent.run(repo, max_steps=30)
+    assert r.status == "STOPPED" and r.reason.startswith("same error again")
+    keys = [f.key for f in r.fixes]
+    assert keys.count(("install", "tabulate")) == 1 and len(keys) == len(set(keys))  # no fix is ever repeated
+
+
+def test_agent_respects_the_step_budget(fake_agent):
+    agent, repo = fake_agent
+    FakeSandbox.script = staticmethod(lambda cmd, n: Result(cmd, 0, "") if cmd.startswith("pip")
+                                      else Result(cmd, 1, f"ModuleNotFoundError: No module named 'mod{n}'"))
+    r = agent.run(repo, max_steps=5)
+    assert r.status == "STOPPED" and "step budget" in r.reason and len(r.events) >= 5
+
+
+def test_agent_verifies_after_a_fix(fake_agent):
+    agent, repo = fake_agent
+    installed = set()
+
+    def script(cmd, n):
+        if cmd.startswith("pip install"):
+            installed.add(cmd.split()[-1])
+            return Result(cmd, 0, "")
+        return Result(cmd, 0, "ok") if "tabulate" in installed else Result(cmd, 1, "No module named 'tabulate'")
+    FakeSandbox.script = staticmethod(script)
+    r = agent.run(repo)
+    assert r.status == "VERIFIED" and len(r.fixes) == 1
