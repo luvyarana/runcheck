@@ -96,11 +96,6 @@ def pypi_info(pkg: str) -> dict | None:
         return None
 
 
-def pypi_versions(pkg: str) -> list[str]:
-    info = pypi_info(pkg)
-    return list(info["releases"]) if info else []
-
-
 def package_for_import(module: str) -> str:
     """Map an import name to the PyPI package to install."""
     parts = module.split(".")
