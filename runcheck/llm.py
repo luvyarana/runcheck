@@ -151,7 +151,9 @@ def plan(readme: str, files: list[str], root: str) -> Plan | None:
         'JSON shape: {"python": "3.x", "steps": ["shell command", ...], '
         '"check": {"type": "script|web|tests", "cmd": "...", "expect": "text or null", "port": int or null, '
         '"path": "/health or /"}}\n'
-        "steps = install/setup commands in order (skip git clone, venv creation and activation). "
+        "steps = the README's install/setup commands in order, copied exactly (skip git clone, venv creation and "
+        "activation); add nothing the README does not say, except `pip install -r <file>` for a requirements file "
+        "in the file list that the README forgets to install. "
         "check = the one command from the README that proves the project works: the main script (with expected "
         "output only if the README states it), the web server command, or the test command. Copy it exactly from the "
         "README; never invent a weaker check such as an import or python -c.\n"
@@ -161,15 +163,23 @@ def plan(readme: str, files: list[str], root: str) -> Plan | None:
     if not data or not isinstance(data.get("check"), dict):
         return None
     ok = lambda c: isinstance(c, str) and c.strip() and head(c) in KNOWN_HEADS and kind(c) != "env"
-    steps = [s for s in data.get("steps", []) if ok(s)]
+    readme_words = " ".join(readme.split())
+    in_readme = lambda cmd: " ".join(cmd.split()) in readme_words
+    req = lambda cmd: (m := re.fullmatch(r"pip install -r (\S+)", cmd.strip())) and m.group(1) in files
+    proposed = [s for s in data.get("steps", []) if ok(s)]
+    # The README is the spec: the model may not add steps of its own (it once added `pip install -e .`,
+    # which broke a repo that ran fine from its README). Installing a real requirements file is allowed.
+    steps = [s for s in proposed if in_readme(s) or req(s)]
+    dropped = [s for s in proposed if s not in steps]
     c = data["check"]
     if not ok(c.get("cmd")) or c.get("type") not in ("script", "web", "tests"):
         return None
     py = str(data.get("python") or "3.11")
     py = py if py in SUPPORTED_PY else "3.11"
     notes = [f"Python {py} (from LLM planner)", f"plan by {model_name()}"]
-    readme_words = " ".join(readme.split())
-    grounded = " ".join(c["cmd"].split()) in readme_words and not re.search(r"\bpython3?\s+-c\b", c["cmd"])
+    if dropped:
+        notes.append("LLM steps not in the README were dropped: " + ", ".join(dropped))
+    grounded = in_readme(c["cmd"]) and not re.search(r"\bpython3?\s+-c\b", c["cmd"])
     if not grounded:
         # The model may not redefine success (e.g. `python -c "import main"`): the check comes from the README.
         check = rule_plan(readme, root, files).check
