@@ -28,7 +28,7 @@ Last updated: 2026-12-03
 | M5.3 | Architecture diagram, README | Luvya / Vikas | ✅ | `README.md`, `docs/IMPLEMENTATION_PLAN.md` §2 |
 | M6.1 | 5 real classmate repos | Ravi | ✅ | `eval/results_real/`: 2 verified, 3 correct stops; 3 RunCheck bugs found and fixed |
 | M6.2 | User interviews | Ravi | ➖ | Dropped by the team (2026-12-03) |
-| M6.3 | Demo video | Ravi | 👤 | Required by the course brief after all; record `./demo.sh` |
+| M6.3 | Demo video | Ravi | ✅ | `docs/RunCheck_demo.mp4`: full-screen recording of `./demo.sh`, 2 min 20 s |
 | M6.4 | LLM ablation (`llm_once`, `runcheck+llm`) | Luvya | ✅ | Gemini (`gemini-3.5-flash-lite`); 3 LLM failure modes found and fixed (REPORT §3.5) |
 | M7.1 | Whole-repo code audit and fixes | all | ✅ | `docs/AUDIT.md`: 13 findings, all fixed with tests |
 | M7.2 | Report within the 3-5 page limit, PDF | Ravi | ✅ | `docs/TECHNICAL_REPORT.pdf` (5 pages, A4) |
@@ -48,3 +48,4 @@ Last updated: 2026-12-03
 - 2026-12-03 — Removed the author's home path from all 48 commits (history rewritten, force-pushed; teammates must re-clone). Report trimmed from 6 to 5 printed pages (proposal limit 3-5) with no result changes; added `docs/REPORT.pdf`. Only the user interviews (M6.2, a human task) remain.
 - 2026-12-03 — User interviews dropped from scope; interview guide removed. Every remaining task is done.
 - 2026-12-03 — Course brief arrived: ZIP with demo video, source, and a 2-3 page report with 7 named sections. Wrote a new 3-page `docs/REPORT.md` with an architecture diagram; the long report became `docs/TECHNICAL_REPORT.md`. Added `demo.sh` (records in about 1 minute) and `make_submission.sh`. Demo video is required again; only recording it remains.
+- 2026-12-03 — Demo video recorded (full screen, live run of `demo.sh`) and added as `docs/RunCheck_demo.mp4`. Every deliverable in the course brief is done.
