@@ -24,14 +24,16 @@ Last updated: 2026-12-03
 | M4.2 | Baseline 1: plain script | Ravi | ✅ | `repair_enabled=False` |
 | M4.3 | Baseline 2: single-shot LLM | Ravi | ✅ | `llm_once` with Gemini: 1/11 broken repos |
 | M5.1 | Eval run + results | Ravi | ✅ | `eval/results/results.md`: runcheck 11/11, runcheck+llm 11/11, llm_once 1/11, plain 0/11 |
-| M5.2 | Report, ethics, limitations | Ravi | ✅ | `docs/REPORT.md` |
+| M5.2 | Report, ethics, limitations | Ravi | ✅ | `docs/TECHNICAL_REPORT.md` |
 | M5.3 | Architecture diagram, README | Luvya / Vikas | ✅ | `README.md`, `docs/IMPLEMENTATION_PLAN.md` §2 |
 | M6.1 | 5 real classmate repos | Ravi | ✅ | `eval/results_real/`: 2 verified, 3 correct stops; 3 RunCheck bugs found and fixed |
 | M6.2 | User interviews | Ravi | ➖ | Dropped by the team (2026-12-03) |
-| M6.3 | Demo video | Ravi | ➖ | Dropped by the team (2026-12-03) |
+| M6.3 | Demo video | Ravi | 👤 | Required by the course brief after all; record `./demo.sh` |
 | M6.4 | LLM ablation (`llm_once`, `runcheck+llm`) | Luvya | ✅ | Gemini (`gemini-3.5-flash-lite`); 3 LLM failure modes found and fixed (REPORT §3.5) |
 | M7.1 | Whole-repo code audit and fixes | all | ✅ | `docs/AUDIT.md`: 13 findings, all fixed with tests |
-| M7.2 | Report within the 3-5 page limit, PDF | Ravi | ✅ | `docs/REPORT.pdf` (5 pages, A4) |
+| M7.2 | Report within the 3-5 page limit, PDF | Ravi | ✅ | `docs/TECHNICAL_REPORT.pdf` (5 pages, A4) |
+| M8.1 | 3-page submission report with the course's 7 sections + architecture diagram | Ravi / Luvya | ✅ | `docs/REPORT.pdf` (3 pages), `docs/architecture.svg` |
+| M8.2 | Demo script and submission ZIP builder | Luvya | ✅ | `demo.sh`, `make_submission.sh` |
 | M7.3 | Remove the author's home path from git history | Luvya | ✅ | History rewritten and force-pushed; 0 matches in any commit |
 
 ## Change log
@@ -45,3 +47,4 @@ Last updated: 2026-12-03
 - 2026-12-03 — Code audit: 13 findings, all reproduced and fixed in separate commits with tests. Must-fix: repo symlinks could pull host files into the sandbox; non-UTF-8 output crashed runs; malformed LLM replies crashed runs. Also: whole-name path correction, stricter expected-output phrases, port for `--check web`, one-line CLI errors and temp cleanup, real-repo scoring '-', no home paths in reports, agent loop unit tests, dead code removed. 62/62 tests pass. Evaluation re-run.
 - 2026-12-03 — Removed the author's home path from all 48 commits (history rewritten, force-pushed; teammates must re-clone). Report trimmed from 6 to 5 printed pages (proposal limit 3-5) with no result changes; added `docs/REPORT.pdf`. Only the user interviews (M6.2, a human task) remain.
 - 2026-12-03 — User interviews dropped from scope; interview guide removed. Every remaining task is done.
+- 2026-12-03 — Course brief arrived: ZIP with demo video, source, and a 2-3 page report with 7 named sections. Wrote a new 3-page `docs/REPORT.md` with an architecture diagram; the long report became `docs/TECHNICAL_REPORT.md`. Added `demo.sh` (records in about 1 minute) and `make_submission.sh`. Demo video is required again; only recording it remains.

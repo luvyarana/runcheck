@@ -173,3 +173,12 @@ After the fixes the evaluation was re-run: controlled results unchanged (runchec
 - **History cleaned.** The author's home path appeared 4,284 times in old `eval/` reports. Every commit was rewritten to use repo-relative paths and force-pushed. Commit messages and final files are unchanged. Anyone with an old clone must re-clone.
 - **Report fits the limit.** The proposal asks for 3-5 pages; the report printed on six. Merged the duplicate real-repo tables and shortened long paragraphs; it now prints on five. `docs/REPORT.pdf` is the copy to submit.
 - **Interviews dropped** by the team; the guide was removed. Nothing is left to do.
+
+## Part 8 — Submission package (2026-12-03)
+
+The course brief asks for one `TeamName.zip` with a demo video, the source code and a 2-3 page report covering seven named sections.
+
+- **Report:** `docs/REPORT.md` / `docs/REPORT.pdf` (3 pages) follows the brief's headings: problem statement, architecture diagram (`docs/architecture.svg`), guardrails and failure handling, test set coverage, evaluation metrics, results, team contributions. The earlier 5-page report is kept as `docs/TECHNICAL_REPORT.md`.
+- **Demo video:** start a screen recording (macOS: Cmd+Shift+5), then run `./demo.sh`. It shows a repair, a web check, an honest stop, a real GitHub repo, the evaluation table and the tests in about one minute; talk over it.
+- **ZIP:** `./make_submission.sh TeamName path/to/video.mov` packs every committed file plus the video.
+
