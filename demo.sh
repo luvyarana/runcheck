@@ -6,12 +6,14 @@ cd "$(dirname "$0")"
 [ -d .venv ] && source .venv/bin/activate
 python -c "from eval.fault_injector import build; build()" >/dev/null   # (re)create eval/cases
 
-title() { printf '\n\033[1;36m==== %s ====\033[0m\n' "$1"; sleep 2; }
+title() { printf '\033[2J\033[H\033[1;36m==== %s ====\033[0m\n\n' "$1"; sleep 2; }
 
 title "1. A broken repo: renamed file + missing package -> RunCheck repairs and verifies"
 cat eval/cases/multi_fault/README.md; sleep 3
 runcheck eval/cases/multi_fault
-sed -n '1,40p' runcheck-out/multi_fault/runcheck.patch; sleep 4
+sleep 4
+title "1b. The patch RunCheck writes for a human to review"
+sed -n '1,24p' runcheck-out/multi_fault/runcheck.patch; sleep 4
 
 title "2. A web app whose README forgets to install requirements -> web check over HTTP"
 runcheck eval/cases/web_missing_install
