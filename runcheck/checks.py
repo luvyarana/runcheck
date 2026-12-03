@@ -1,8 +1,7 @@
 """The three success checks. "Verified" means one of these passed, never just 'no errors printed'."""
+from .diagnose import EXPECT_MISSING
 from .readme import Check
 from .sandbox import Result, Sandbox
-
-EXPECT_MISSING = "[runcheck] expected output not found:"
 
 
 def _probe(port: int, path: str, seconds: int) -> str:

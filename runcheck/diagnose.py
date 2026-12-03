@@ -5,6 +5,8 @@ from dataclasses import dataclass
 
 from .sandbox import Result
 
+EXPECT_MISSING = "[runcheck] expected output not found:"  # written by checks.run_check
+
 FIXABLE = {"MISSING_MODULE", "MISSING_COMMAND", "BAD_PIN", "VERSION_CONFLICT", "WRONG_PYTHON", "MISSING_FILE"}
 STOP = {"NEEDS_SECRET", "NEEDS_GPU", "HARDCODED_PATH", "NEEDS_INPUT", "HANG", "DENIED", "OOM", "OUTPUT_MISMATCH", "TEST_FAILURES", "UNKNOWN"}
 KINDS = FIXABLE | STOP
@@ -81,7 +83,7 @@ def diagnose(res: Result, check_type: str | None = None) -> Diagnosis:
 
     if check_type == "tests" and re.search(r"\b\d+ failed\b", out):
         return Diagnosis("TEST_FAILURES", "", _line(out, re.search(r"\b\d+ failed\b", out)))
-    if "[runcheck] expected output not found:" in out:
+    if EXPECT_MISSING in out:
         return Diagnosis("OUTPUT_MISMATCH", out.rsplit(":", 1)[-1].strip())
     last = next((l for l in reversed(out.strip().splitlines()) if l.strip()), "")
     return Diagnosis("UNKNOWN", "", last[:300])
