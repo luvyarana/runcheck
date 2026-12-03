@@ -78,42 +78,69 @@ def _claude(prompt: str) -> str | None:
     return "".join(b.text for b in resp.content if b.type == "text")
 
 
+@lru_cache(maxsize=1)
 def _gemini_client():
+    # One client per process: a temporary client is garbage-collected (and its HTTP connection closed)
+    # while `.models` calls are still using it. SDK retries are off: _gemini() handles overload itself.
     from google import genai
-    return genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    from google.genai import types
+    return genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=types.HttpOptions(
+        timeout=60_000, retry_options=types.HttpRetryOptions(attempts=1)))
 
 
 @lru_cache(maxsize=1)
-def gemini_model() -> str:
-    """RUNCHECK_GEMINI_MODEL, else the newest stable 'gemini-X-flash' the key can use."""
+def gemini_models() -> list[str]:
+    """Models to try, best first: RUNCHECK_GEMINI_MODEL, else every stable flash model, then flash-lite."""
     if os.environ.get("RUNCHECK_GEMINI_MODEL"):
-        return os.environ["RUNCHECK_GEMINI_MODEL"]
+        return [os.environ["RUNCHECK_GEMINI_MODEL"]]
     try:
         names = [m.name.removeprefix("models/") for m in _gemini_client().models.list()]
     except Exception:  # listing is a convenience; any failure falls back to a known name
         names = []
-    return pick_flash(names) or "gemini-2.5-flash"
+    return rank_flash(names) or ["gemini-3.5-flash-lite"]
 
 
-def pick_flash(names: list[str]) -> str | None:
-    found = [(tuple(int(x) for x in m.group(1).split(".")), n)
-             for n in names if (m := re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-flash", n))]
-    return max(found)[1] if found else None
+def rank_flash(names: list[str]) -> list[str]:
+    """Stable gemini-X-flash newest first, then gemini-X-flash-lite newest first (no preview/image/tts)."""
+    def ranked(suffix):
+        found = [(tuple(int(x) for x in m.group(1).split(".")), n)
+                 for n in names if (m := re.fullmatch(rf"gemini-(\d+(?:\.\d+)?)-{suffix}", n))]
+        return [n for _, n in sorted(found, reverse=True)]
+    return ranked("flash") + ranked("flash-lite")
+
+
+_working = 0  # index into gemini_models() of the model that last answered
+
+
+def gemini_model() -> str:
+    return gemini_models()[min(_working, len(gemini_models()) - 1)]
 
 
 def _gemini(prompt: str) -> str | None:
-    global last_error
+    """Ask the current model; on overload (5xx) or timeout move to the next model and stay there."""
+    global last_error, _working
     from google.genai import errors, types
     config = types.GenerateContentConfig(system_instruction=SYSTEM, response_mime_type="application/json")
-    for attempt in range(4):
-        try:
-            return _gemini_client().models.generate_content(model=gemini_model(), contents=prompt, config=config).text
-        except errors.APIError as e:
-            if e.code == 429 and attempt < 3:  # free-tier rate limit: wait and retry
-                time.sleep(20 * (attempt + 1))
-                continue
-            last_error = f"LLM call failed: {e.code} {e.message}"
-            return None
+    models = gemini_models()
+    while _working < len(models):
+        for attempt in range(3):
+            try:
+                text = _gemini_client().models.generate_content(model=models[_working], contents=prompt, config=config).text
+                last_error = f"newer Gemini models were unavailable; used {models[_working]}" if _working else ""
+                return text
+            except errors.APIError as e:
+                if e.code == 429 and attempt < 2:  # free-tier rate limit: wait, same model
+                    time.sleep(20 * (attempt + 1))
+                    continue
+                last_error = f"LLM call failed on {models[_working]}: {e.code} {e.message}"
+                if e.code not in (404, 429) and e.code < 500:
+                    return None  # a bad request will not improve on another model
+                break
+            except Exception as e:  # network timeout: treat like overload
+                last_error = f"LLM call failed on {models[_working]}: {type(e).__name__}"
+                break
+        _working += 1
+    _working = len(models) - 1
     return None
 
 
