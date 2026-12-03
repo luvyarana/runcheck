@@ -1,6 +1,7 @@
 """The RunCheck loop: execute -> diagnose -> repair -> retry, until the success check passes or it stops."""
 import copy
 import os
+import re
 import shutil
 import tempfile
 import time
@@ -126,6 +127,11 @@ def run(src: str, *, use_llm=False, max_steps=30, max_seconds=1200, cmd_timeout=
     return res
 
 
+def replace_name(text: str, old: str, new: str) -> str:
+    """Replace `old` only as a whole name, so fixing `main.py` -> `run.py` leaves `domain.py` alone."""
+    return re.sub(rf"(?<![\w.-]){re.escape(old)}(?![\w-]|\.\w)", lambda _: new, text)
+
+
 def apply_fix(fix: Fix, sb: Sandbox, plan: rules.Plan, res: RunResult, work: str, i: int, at_check: bool) -> int:
     """Apply a fix to the host working copy and the container; return the step index to retry."""
     for rel, content in fix.edits.items():
@@ -135,14 +141,14 @@ def apply_fix(fix: Fix, sb: Sandbox, plan: rules.Plan, res: RunResult, work: str
     if fix.replace:
         old, new = fix.replace
         if at_check:
-            plan.check.cmd = plan.check.cmd.replace(old, new)
+            plan.check.cmd = replace_name(plan.check.cmd, old, new)
         else:
-            plan.steps[i] = plan.steps[i].replace(old, new)
+            plan.steps[i] = replace_name(plan.steps[i], old, new)
         if res.readme_name:  # propose the same correction in the README
             p = os.path.join(work, res.readme_name)
             text = read_text(p)
-            if old in text:
-                open(p, "w").write(text.replace(old, new))
+            if replace_name(text, old, new) != text:
+                open(p, "w").write(replace_name(text, old, new))
     if fix.add_step:
         plan.steps.insert(i, fix.add_step)
     for cmd in fix.commands:

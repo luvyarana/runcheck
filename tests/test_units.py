@@ -357,3 +357,11 @@ def test_malformed_llm_plan_falls_back_to_rules(monkeypatch, tmp_path, bad):
     p = llm.plan("```bash\nuvicorn app:app\n```", ["app.py"], str(tmp_path))  # must not raise
     assert p is None or p.check.cmd.startswith("uvicorn")
     llm.gemini_models.cache_clear()
+
+
+def test_path_fix_replaces_whole_names_only():
+    from runcheck.agent import replace_name
+    text = "Files: `domain.py`, `main.py`, `main.py.bak`. Run `python ./main.py` or `python main.py`."
+    assert replace_name(text, "main.py", "run.py") == \
+        "Files: `domain.py`, `run.py`, `main.py.bak`. Run `python ./run.py` or `python run.py`."
+    assert replace_name("pytest -q", "pytest -q", "python -m pytest -q") == "python -m pytest -q"
