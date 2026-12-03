@@ -7,7 +7,14 @@ cd "$(dirname "$0")"
 python -c "from eval.fault_injector import build; build()" >/dev/null   # (re)create eval/cases
 
 title() { printf '\033[2J\033[H\033[1;36m==== %s ====\033[0m\n\n' "$1"; sleep 2; }
-run() { printf '\033[1;32m$ %s\033[0m\n' "$*"; sleep 1; "$@"; }
+type_out() {  # type like a person: one key at a time, uneven pace, short pause on spaces
+  local s="$1" i c
+  for ((i = 0; i < ${#s}; i++)); do
+    c="${s:i:1}"; printf '%s' "$c"
+    if [ "$c" = " " ]; then sleep 0.1$((RANDOM % 9)); else sleep 0.0$((RANDOM % 6 + 3)); fi
+  done
+}
+run() { printf '\033[1;32m$ \033[0m'; sleep 0.6; printf '\033[1;32m'; type_out "$*"; printf '\033[0m'; sleep 0.5; printf '\n'; "$@"; }
 
 title "1. Input: a broken repo (renamed entry file + missing package). Its README:"
 run cat eval/cases/multi_fault/README.md; sleep 4
