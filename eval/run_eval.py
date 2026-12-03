@@ -34,8 +34,10 @@ def score(case, expected, stop_kind, r):
     verified = r.status == "VERIFIED"
     if expected == "fix":
         correct = verified
-    else:  # an unfixable repo is handled correctly only if it stops for the right reason, inside budget
+    elif expected == "stop":  # an unfixable repo is handled correctly only if it stops for the right reason
         correct = (not verified) and last_kind(r) == stop_kind and "budget" not in r.reason
+    else:  # a real repo: nobody knows the right answer in advance
+        correct = None
     return {"case": case, "expected": expected, "status": r.status, "reason": r.reason, "correct": correct,
             "fixes": len(r.fixes) if verified else 0, "commands": len(r.events), "seconds": r.seconds,
             "planner": r.planner, "stop_kind": last_kind(r) if not verified else None}
@@ -68,7 +70,8 @@ def main():
             shutil.rmtree(os.path.dirname(r.work), ignore_errors=True)
             row = {"system": system, **score(label, expected, stop_kind, r)}
             rows.append(row)
-            print(f"{system:13} {label:22} {row['status']:9} correct={row['correct']!s:5} "
+            mark = "-" if row["correct"] is None else row["correct"]
+            print(f"{system:13} {label:22} {row['status']:9} correct={mark!s:5} "
                   f"fixes={row['fixes']} {time.monotonic() - t:5.1f}s  {row['reason']}")
 
     os.makedirs(out_dir, exist_ok=True)
@@ -98,7 +101,8 @@ def summary(rows, systems, skipped):
     if skipped:
         md += ["", f"Skipped (no LLM API key): {', '.join(skipped)}."]
     md += ["", "## Per case", "", "| System | Case | Expected | Status | Correct | Fixes | Reason |", "|---|---|---|---|---|---|---|"]
-    md += [f"| {r['system']} | {r['case']} | {r['expected']} | {r['status']} | {'yes' if r['correct'] else 'no'} | "
+    md += [f"| {r['system']} | {r['case']} | {r['expected']} | {r['status']} | "
+           f"{'-' if r['correct'] is None else 'yes' if r['correct'] else 'no'} | "
            f"{r['fixes']} | {r['reason']} |" for r in rows]
     return "\n".join(md) + "\n"
 
